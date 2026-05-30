@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In / Sign Up — GhanaPass</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body{background:#F4F6F7}
+    .auth-wrap{min-height:calc(100vh - 66px);display:flex;align-items:center;justify-content:center;padding:36px 20px}
+    .auth-box{width:100%;max-width:460px}
+    .auth-brand{text-align:center;margin-bottom:24px}
+    .auth-brand .flag{font-size:44px}
+    .auth-brand h1{font-size:20px;font-weight:800;color:var(--g);letter-spacing:.02em;margin-top:8px}
+    .auth-brand p{font-size:13px;color:var(--muted);margin-top:3px}
+    .auth-tabs{display:flex;background:#fff;border:1px solid var(--border);border-radius:2px 2px 0 0;overflow:hidden}
+    .auth-tab{flex:1;padding:14px;text-align:center;font-size:13.5px;font-weight:700;letter-spacing:.04em;background:#f9f9f9;color:var(--muted);border:none;border-bottom:3px solid transparent;transition:all .18s;cursor:pointer;font-family:inherit}
+    .auth-tab.active{background:#fff;color:var(--g);border-bottom-color:var(--gold)}
+    .auth-body{background:#fff;border:1px solid var(--border);border-top:none;border-radius:0 0 2px 2px;padding:28px;box-shadow:0 4px 20px rgba(0,0,0,.09)}
+    .benefits{background:#f9f9f9;border:1px solid #eee;border-radius:2px;padding:14px 16px;margin-bottom:20px}
+    .benefits p{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:8px}
+    .benefits ul{list-style:none}
+    .benefits li{font-size:12.5px;color:#555;padding:3px 0;display:flex;align-items:center;gap:7px}
+    .benefits li::before{content:'✓';color:var(--g);font-weight:700;font-size:13px}
+    .forgot-link{font-size:12px;color:var(--g);display:block;text-align:right;margin-top:-10px;margin-bottom:16px;cursor:pointer}
+    .forgot-link:hover{text-decoration:underline}
+    .forgot-panel{background:#f9f9f9;border:1px solid var(--border);border-radius:2px;padding:18px;margin-top:18px;display:none}
+    .forgot-panel h4{font-size:14px;font-weight:700;color:var(--g);margin-bottom:8px}
+    .forgot-panel p{font-size:13px;color:var(--muted);margin-bottom:12px}
+    .switch-link{text-align:center;font-size:13px;color:var(--muted);margin-top:18px}
+    .switch-link a{color:var(--g);cursor:pointer;font-weight:600;text-decoration:underline}
+    .spin-btn{width:14px;height:14px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;display:none;margin-right:6px;vertical-align:middle}
+    @keyframes spin{to{transform:rotate(360deg)}}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo">
+      <span>🇬🇭</span>
+      <span class="nav-brand">GHANAPASS<span>.GOV</span></span>
+    </a>
+  </div>
+</nav>
+<div class="stripe"></div>
+
+<div class="auth-wrap">
+  <div class="auth-box">
+
+    <div class="auth-brand">
+      <div class="flag">🇬🇭</div>
+      <h1>GHANAPASS.GOV</h1>
+      <p>Ghana's Official Digital Bus Pass Platform</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin"  onclick="showTab('login')">LOG IN</button>
+      <button class="auth-tab"        id="tabSignup" onclick="showTab('signup')">SIGN UP</button>
+    </div>
+
+    <!-- ═══════ LOGIN ═══════ -->
+    <div class="auth-body" id="loginPane">
+      <div class="alert alert-info show">ℹ️ &nbsp;Enter the email and password you used when signing up.</div>
+      <div class="alert alert-err"  id="lErr"></div>
+
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="lEmail" placeholder="you@example.com" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="lPass" placeholder="Your password" onkeydown="if(event.key==='Enter')doLogin()">
+      </div>
+
+      <span class="forgot-link" onclick="toggleForgot()">Forgot your password?</span>
+
+      <button class="btn-g full" id="lBtn" onclick="doLogin()">
+        <span class="spin-btn" id="lSpin"></span>
+        <span id="lBtnTxt">LOG IN TO MY ACCOUNT</span>
+      </button>
+
+      <div class="forgot-panel" id="forgotPanel">
+        <h4>Reset Password</h4>
+        <p>Enter your email and we'll help you reset your password.</p>
+        <div class="field"><label>Email</label><input type="email" id="rEmail" placeholder="you@example.com"></div>
+        <div class="alert alert-err" id="rErr"></div>
+        <div class="alert alert-ok"  id="rOk"></div>
+        <button class="btn-g full" onclick="sendReset()" style="margin-top:4px">SEND RESET INSTRUCTIONS</button>
+      </div>
+
+      <div class="switch-link">Don't have an account? <a onclick="showTab('signup')">Sign up here</a></div>
+    </div>
+
+    <!-- ═══════ SIGNUP ═══════ -->
+    <div class="auth-body" id="signupPane" style="display:none">
+      <div class="benefits">
+        <p>Why create an account?</p>
+        <ul>
+          <li>Book and pay for bus tickets online</li>
+          <li>Access your digital e-tickets anytime</li>
+          <li>Apply for student or corporate discounts</li>
+          <li>Get email confirmation for every booking</li>
+        </ul>
+      </div>
+
+      <div class="alert alert-err" id="sErr"></div>
+      <div class="alert alert-ok"  id="sOk"></div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>First Name</label>
+          <input type="text" id="sFirst" placeholder="e.g. Ama">
+        </div>
+        <div class="field">
+          <label>Last Name</label>
+          <input type="text" id="sLast" placeholder="e.g. Owusu">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Email Address</label>
+        <input type="email" id="sEmail" placeholder="you@example.com">
+      </div>
+
+      <div class="field">
+        <label>Phone Number</label>
+        <input type="tel" id="sPhone" placeholder="0XX XXX XXXX">
+      </div>
+
+      <div class="field">
+        <label>Password (minimum 6 characters)</label>
+        <input type="password" id="sPass" placeholder="Create a strong password"
+          oninput="checkStr(this.value)" autocomplete="new-password">
+        <div class="str-bar"><div class="str-fill" id="strFill"></div></div>
+        <div class="str-lbl" id="strLbl"></div>
+      </div>
+
+      <div class="field">
+        <label>Confirm Password</label>
+        <input type="password" id="sPass2" placeholder="Repeat your password" autocomplete="new-password">
+      </div>
+
+      <div class="tc-row">
+        <input type="checkbox" id="sTc">
+        <label for="sTc">I agree to the GhanaPass <a href="#">Terms and Conditions</a> and <a href="#">Privacy Policy</a></label>
+      </div>
+
+      <button class="btn-g full" id="sBtn" onclick="doSignup()">
+        <span class="spin-btn" id="sSpin"></span>
+        <span id="sBtnTxt">CREATE MY ACCOUNT</span>
+      </button>
+
+      <div class="switch-link">Already have an account? <a onclick="showTab('login')">Log in here</a></div>
+    </div>
+
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-links"><a href="#">About</a><a href="#">Help</a><a href="#">Contact</a></div>
+    <div class="footer-brand">
+      <span>© 2026 - Government of Ghana</span>
+      <div class="footer-logo"><span>🇬🇭</span><h4>GHANAPASS<span>.GOV</span></h4></div>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ── Helpers ──────────────────────────────────────────────────
+function showAlert(id, msg, type='err') {
+  const el = document.getElementById(id);
+  el.textContent = msg;
+  el.className = `alert alert-${type} show`;
+}
+function hideAlert(id) {
+  const el = document.getElementById(id);
+  el.className = 'alert';
+  el.textContent = '';
+}
+function setBtn(bId, sId, tId, loading, label) {
+  document.getElementById(bId).disabled = loading;
+  document.getElementById(sId).style.display = loading ? 'inline-block' : 'none';
+  document.getElementById(tId).textContent = loading ? 'Please wait…' : label;
+}
+
+// ── Tabs ──────────────────────────────────────────────────────
+window.showTab = function(tab) {
+  const isLogin = tab === 'login';
+  document.getElementById('loginPane').style.display  = isLogin ? 'block' : 'none';
+  document.getElementById('signupPane').style.display = isLogin ? 'none' : 'block';
+  document.getElementById('tabLogin').classList.toggle('active',  isLogin);
+  document.getElementById('tabSignup').classList.toggle('active', !isLogin);
+  ['lErr','sErr','sOk'].forEach(hideAlert);
+};
+
+// ── Forgot password toggle ────────────────────────────────────
+window.toggleForgot = function() {
+  const p = document.getElementById('forgotPanel');
+  p.style.display = p.style.display === 'none' ? 'block' : 'none';
+};
+
+// ── Password strength ─────────────────────────────────────────
+window.checkStr = function(v) {
+  const fill = document.getElementById('strFill');
+  const lbl  = document.getElementById('strLbl');
+  if (!v) { fill.style.width='0'; lbl.textContent=''; return; }
+  let s = 0;
+  if (v.length >= 6)  s++;
+  if (v.length >= 10) s++;
+  if (/[A-Z]/.test(v)) s++;
+  if (/[0-9]/.test(v)) s++;
+  if (/[^A-Za-z0-9]/.test(v)) s++;
+  const lvl = [{w:'20%',bg:'#CE1126',t:'Weak'},{w:'40%',bg:'#E67E22',t:'Fair'},{w:'60%',bg:'#F1C40F',t:'Good'},{w:'80%',bg:'#27AE60',t:'Strong'},{w:'100%',bg:'#006B3F',t:'Very Strong'}];
+  const l = lvl[Math.min(s,4)];
+  fill.style.width = l.w; fill.style.background = l.bg;
+  lbl.textContent = l.t; lbl.style.color = l.bg;
+};
+
+// ── LOGIN ─────────────────────────────────────────────────────
+// Uses localStorage to store and verify credentials
+window.doLogin = function() {
+  hideAlert('lErr');
+  const email = document.getElementById('lEmail').value.trim().toLowerCase();
+  const pass  = document.getElementById('lPass').value;
+
+  if (!email) { showAlert('lErr', '⚠️ Please enter your email address.'); return; }
+  if (!pass)  { showAlert('lErr', '⚠️ Please enter your password.');       return; }
+
+  setBtn('lBtn','lSpin','lBtnTxt', true, 'LOG IN TO MY ACCOUNT');
+
+  setTimeout(() => {
+    // Get stored users
+    const users = JSON.parse(localStorage.getItem('gp_users') || '{}');
+    const user  = users[email];
+
+    if (!user) {
+      setBtn('lBtn','lSpin','lBtnTxt', false, 'LOG IN TO MY ACCOUNT');
+      showAlert('lErr', '⚠️ No account found with this email. Please sign up.');
+      return;
+    }
+    if (user.password !== pass) {
+      setBtn('lBtn','lSpin','lBtnTxt', false, 'LOG IN TO MY ACCOUNT');
+      showAlert('lErr', '⚠️ Incorrect password. Please try again.');
+      return;
+    }
+
+    // Save session
+    localStorage.setItem('gp_session', JSON.stringify({
+      uid: user.uid, email: user.email,
+      displayName: user.fullName, phone: user.phone
+    }));
+
+    // Redirect
+    const pending = sessionStorage.getItem('pendingBusId');
+    if (pending) {
+      window.location.href = 'find-buses.html?pending=' + pending;
+    } else {
+      window.location.href = 'dashboard.html';
+    }
+  }, 800);
+};
+
+// ── SIGNUP ────────────────────────────────────────────────────
+// Saves credentials to localStorage so login works immediately
+window.doSignup = function() {
+  hideAlert('sErr'); hideAlert('sOk');
+
+  const first = document.getElementById('sFirst').value.trim();
+  const last  = document.getElementById('sLast').value.trim();
+  const email = document.getElementById('sEmail').value.trim().toLowerCase();
+  const phone = document.getElementById('sPhone').value.trim();
+  const pass  = document.getElementById('sPass').value;
+  const pass2 = document.getElementById('sPass2').value;
+  const tc    = document.getElementById('sTc').checked;
+
+  // Validation
+  if (!first || !last) { showAlert('sErr','⚠️ Please enter your first and last name.'); return; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAlert('sErr','⚠️ Please enter a valid email address.'); return; }
+  if (!phone)          { showAlert('sErr','⚠️ Please enter your phone number.'); return; }
+  if (!pass || pass.length < 6) { showAlert('sErr','⚠️ Password must be at least 6 characters long.'); return; }
+  if (pass !== pass2)  { showAlert('sErr','⚠️ Passwords do not match. Please re-enter.'); return; }
+  if (!tc)             { showAlert('sErr','⚠️ Please agree to the Terms and Conditions to continue.'); return; }
+
+  setBtn('sBtn','sSpin','sBtnTxt', true, 'CREATE MY ACCOUNT');
+
+  setTimeout(() => {
+    const users = JSON.parse(localStorage.getItem('gp_users') || '{}');
+
+    // Check if email already registered
+    if (users[email]) {
+      setBtn('sBtn','sSpin','sBtnTxt', false, 'CREATE MY ACCOUNT');
+      showAlert('sErr','⚠️ This email is already registered. Please log in instead.');
+      return;
+    }
+
+    // Save user
+    const uid = 'u_' + Date.now();
+    users[email] = {
+      uid, email, phone, password: pass,
+      fullName: `${first} ${last}`,
+      firstName: first, lastName: last,
+      createdAt: new Date().toISOString()
+    };
+    localStorage.setItem('gp_users', JSON.stringify(users));
+
+    // Save session immediately
+    localStorage.setItem('gp_session', JSON.stringify({
+      uid, email, displayName: `${first} ${last}`, phone
+    }));
+
+    setBtn('sBtn','sSpin','sBtnTxt', false, 'CREATE MY ACCOUNT');
+    showAlert('sOk', `✅ Account created successfully! Welcome, ${first}. Redirecting you to the home page…`, 'ok');
+    document.getElementById('sBtn').disabled = true;
+
+    setTimeout(() => window.location.href = 'index.html', 2000);
+  }, 900);
+};
+
+// ── RESET PASSWORD ────────────────────────────────────────────
+window.sendReset = function() {
+  hideAlert('rErr'); hideAlert('rOk');
+  const email = document.getElementById('rEmail').value.trim().toLowerCase();
+  if (!email) { showAlert('rErr','⚠️ Please enter your email address.'); return; }
+  const users = JSON.parse(localStorage.getItem('gp_users') || '{}');
+  if (!users[email]) {
+    showAlert('rErr','⚠️ No account found with this email address.');
+    return;
+  }
+  // In a real system this sends an email. Here we show a message.
+  showAlert('rOk','✅ Password reset instructions have been sent to ' + email + '. (Demo: your password is still the same — contact support to reset it.)','ok');
+};
+</script>
+</body>
+</html>

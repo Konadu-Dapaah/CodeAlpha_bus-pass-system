@@ -1,0 +1,71 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>Give Feedback — GhanaPass</title><link rel="stylesheet" href="style.css"><style>.fb-wrap{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}@media(max-width:700px){.fb-wrap{grid-template-columns:1fr}}.fb-form{background:#fff;border:1px solid var(--border);border-radius:2px;padding:32px;box-shadow:var(--shadow)}.fb-form h2{font-size:20px;font-weight:700;color:var(--g);margin-bottom:6px}.fb-form .sub{font-size:13px;color:var(--muted);margin-bottom:24px}.star-row{display:flex;gap:8px;margin-bottom:4px}.star{font-size:30px;cursor:pointer;opacity:.3;transition:opacity .15s,transform .15s;user-select:none}.star.on{opacity:1;transform:scale(1.1)}.star-lbl{font-size:12px;color:var(--muted);margin-bottom:16px}.cat-btns{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}.cat-btn{background:#f9f9f9;border:1.5px solid var(--border);border-radius:2px;padding:7px 14px;font-size:13px;cursor:pointer;transition:all .18s;font-family:inherit}.cat-btn.on{background:var(--gl);border-color:var(--g);color:var(--g);font-weight:600}.side-info{display:flex;flex-direction:column;gap:18px}.si-card{background:#fff;border:1px solid var(--border);border-top:3px solid var(--g);border-radius:2px;padding:20px;box-shadow:var(--shadow)}.si-card h4{font-size:14px;font-weight:700;color:var(--g);margin-bottom:8px}.si-card p{font-size:13px;color:var(--muted);line-height:1.65}.contact{display:flex;flex-direction:column;gap:8px;margin-top:10px}.ci{display:flex;align-items:center;gap:8px;font-size:13px;color:#444}.success-box{display:none;background:var(--gl);border:1px solid #a8d5bc;border-left:5px solid var(--g);border-radius:2px;padding:24px;text-align:center;margin-top:20px}.success-box .si{font-size:44px;margin-bottom:12px}.success-box h3{font-size:18px;font-weight:700;color:var(--g);margin-bottom:8px}.success-box p{font-size:13.5px;color:#555;line-height:1.7}</style></head>
+<body>
+<nav class="navbar"><div class="nav-inner"><a href="index.html" class="nav-logo"><span>🇬🇭</span><span class="nav-brand">GHANAPASS<span>.GOV</span></span></a><ul class="nav-links"><li><a href="index.html">HOME</a></li><li><a href="find-buses.html">FIND A BUS</a></li><li><a href="routes.html">ROUTES</a></li><li><a href="passenger-safety.html">SAFETY</a></li><li><a href="dashboard.html">MY TICKETS</a></li></ul><div class="nav-auth"><a href="login.html" class="nav-login" id="navLogin">LOG IN</a><button class="nav-signup" id="navSignup" onclick="window.location.href='login.html'">SIGN UP</button></div></div></nav>
+<div class="stripe"></div>
+<div class="page-banner"><div class="inner"><h1> Give Feedback</h1><p>Help us improve the GhanaPass experience — your feedback matters</p></div></div>
+<div class="wrap"><div class="fb-wrap">
+<div class="fb-form">
+  <h2>Share Your Experience</h2><p class="sub">All feedback is reviewed by our team.</p>
+  <div class="alert alert-err" id="fbErr"></div>
+  <div class="field" style="margin-bottom:6px"><label>Overall Rating</label>
+    <div class="star-row" id="stars"><span class="star" onclick="setR(1)">★</span><span class="star" onclick="setR(2)">★</span><span class="star" onclick="setR(3)">★</span><span class="star" onclick="setR(4)">★</span><span class="star" onclick="setR(5)">★</span></div>
+    <div class="star-lbl" id="sLbl">Click a star to rate</div>
+  </div>
+  <div class="field"><label>Category</label>
+    <div class="cat-btns">
+      <button class="cat-btn" onclick="setC(this,'Bus Service')">Bus Service</button>
+      <button class="cat-btn" onclick="setC(this,'Booking')"> Booking</button>
+      <button class="cat-btn" onclick="setC(this,'Payment')"> Payment</button>
+      <button class="cat-btn" onclick="setC(this,'Website')"> Website</button>
+      <button class="cat-btn" onclick="setC(this,'Support')"> Support</button>
+      <button class="cat-btn" onclick="setC(this,'Other')"> Other</button>
+    </div>
+  </div>
+  <div class="field-row">
+    <div class="field"><label>Your Name</label><input type="text" id="fbName" placeholder="e.g. Kwame Asante"></div>
+    <div class="field"><label>Email (optional)</label><input type="email" id="fbEmail" placeholder="for follow-up"></div>
+  </div>
+  <div class="field"><label>Ticket ID (optional)</label><input type="text" id="fbTicket" placeholder="e.g. GP-M5X7K2-AB4F"></div>
+  <div class="field"><label>Your Feedback</label><textarea id="fbMsg" rows="5" placeholder="Tell us about your experience…"></textarea></div>
+  <div class="field"><label>Would you recommend GhanaPass?</label>
+    <select id="fbRec"><option value="">Select</option><option value="yes">Yes, definitely</option><option value="maybe">Maybe</option><option value="no">No</option></select>
+  </div>
+  <button class="btn-g full" id="fbBtn" onclick="submitFB()" style="margin-top:4px">SUBMIT FEEDBACK</button>
+  <div class="success-box" id="fbOk"><div class="si"></div><h3>Thank You!</h3><p>Feedback received with reference <strong id="fbRef"></strong>. Our team will review it and use it to improve the platform.</p><a href="index.html" class="btn-g" style="display:inline-block;margin-top:18px;padding:11px 26px">Back to Home</a></div>
+</div>
+<div class="side-info">
+  <div class="si-card"><h4> Contact Support</h4><p>For urgent issues:</p><div class="contact"><div class="ci"> <span>0800-GP-PASS (0800-47-7277)</span></div><div class="ci"> <span>support@ghanapass.gov.gh</span></div><div class="ci"> <span>Mon–Fri 8am–6pm | Sat 9am–2pm</span></div></div></div>
+  <div class="si-card"><h4> Response Times</h4><div class="contact"><div class="ci"> <span><strong>Critical issues</strong> — within 2 hours</span></div><div class="ci"> <span><strong>General feedback</strong> — within 48 hours</span></div><div class="ci"> <span><strong>Suggestions</strong> — reviewed monthly</span></div></div></div>
+  <div class="si-card"><h4> Recent Improvements</h4><p style="margin-bottom:10px">Based on your feedback:</p><p style="font-size:13px;color:#444;margin-bottom:6px">Pay on Arrival option added</p><p style="font-size:13px;color:#444;margin-bottom:6px"> Student discount portal launched</p><p style="font-size:13px;color:#444"> Faster bus search results</p></div>
+</div></div></div>
+<footer class="footer"><div class="footer-inner"><div class="footer-links"><a href="#">About</a><a href="#">Terms</a><a href="#">Help</a><a href="#">Contact</a></div><div class="footer-brand"><span>© 2026 - Government of Ghana</span><div class="footer-logo"><span>🇬🇭</span><h4>GHANAPASS<span>.GOV</span></h4></div></div></div></footer>
+<script>
+(function(){const s=JSON.parse(localStorage.getItem('gp_session')||'null');if(s){const n=document.getElementById('navLogin');n.textContent='Hi, '+s.displayName.split(' ')[0];n.href='dashboard.html';const su=document.getElementById('navSignup');su.textContent='LOG OUT';su.onclick=()=>{localStorage.removeItem('gp_session');window.location.href='index.html';};document.getElementById('fbName').value=s.displayName||'';document.getElementById('fbEmail').value=s.email||'';}})();
+let rating=0,category='';
+const rlbl=['','Poor','Fair','Good','Very Good','Excellent'];
+window.setR=function(r){rating=r;document.querySelectorAll('.star').forEach((s,i)=>s.classList.toggle('on',i<r));document.getElementById('sLbl').textContent=rlbl[r];};
+window.setC=function(btn,cat){category=cat;document.querySelectorAll('.cat-btn').forEach(b=>b.classList.remove('on'));btn.classList.add('on');};
+window.submitFB=function(){
+  const name=document.getElementById('fbName').value.trim();
+  const msg=document.getElementById('fbMsg').value.trim();
+  const rec=document.getElementById('fbRec').value;
+  const errEl=document.getElementById('fbErr');
+  errEl.className='alert';
+  const err=m=>{errEl.textContent=' '+m;errEl.className='alert alert-err show';};
+  if(!name){err('Please enter your name.');return;}
+  if(rating<1){err('Please select a star rating.');return;}
+  if(!category){err('Please select a feedback category.');return;}
+  if(!msg||msg.length<10){err('Please write at least 10 characters of feedback.');return;}
+  if(!rec){err('Please tell us if you would recommend GhanaPass.');return;}
+  const ref='FB-'+Date.now().toString(36).toUpperCase();
+  const fbs=JSON.parse(localStorage.getItem('gp_feedback')||'[]');
+  fbs.unshift({ref,name,rating,category,message:msg,wouldRecommend:rec,submittedAt:new Date().toISOString()});
+  localStorage.setItem('gp_feedback',JSON.stringify(fbs));
+  document.getElementById('fbRef').textContent=ref;
+  document.getElementById('fbOk').style.display='block';
+  document.getElementById('fbBtn').disabled=true;
+  document.getElementById('fbBtn').textContent='Feedback Submitted';
+  document.getElementById('fbOk').scrollIntoView({behavior:'smooth'});
+};
+</script>
+</body></html>

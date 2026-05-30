@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GhanaPass — Ghana's Digital Bus Pass Platform</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+
+    /* ── Navbar fix — forces links into a horizontal row ────── */
+    .navbar {
+      background: #ffffff;
+      border-bottom: 1px solid #ddd;
+      position: sticky;
+      top: 0;
+      z-index: 400;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 28px;
+      height: 62px;
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: row;
+      list-style: none;
+      list-style-type: none;
+      gap: 4px;
+      flex: 1;
+      justify-content: center;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links li {
+      display: inline-flex;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      font-weight: 600;
+      color: #444;
+      letter-spacing: 0.04em;
+      padding: 6px 10px;
+      border-radius: 2px;
+      border-bottom: 2px solid transparent;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: all 0.18s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #006B3F;
+      border-bottom-color: #FCD116;
+    }
+
+    .nav-logo {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      gap: 9px;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .nav-brand {
+      font-size: 16px;
+      font-weight: 800;
+      color: #111;
+      letter-spacing: 0.02em;
+    }
+
+    .nav-brand span {
+      color: #006B3F;
+    }
+
+    .nav-auth {
+      display: flex;
+      flex-direction: row;
+      gap: 8px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+
+    .nav-login {
+      font-size: 13px;
+      font-weight: 600;
+      color: #333;
+      padding: 7px 14px;
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      text-decoration: none;
+      background: transparent;
+      white-space: nowrap;
+    }
+
+    .nav-login:hover {
+      border-color: #006B3F;
+      color: #006B3F;
+    }
+
+    .nav-signup {
+      font-size: 13px;
+      font-weight: 700;
+      background: #006B3F;
+      color: #ffffff;
+      padding: 7px 16px;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .nav-signup:hover {
+      background: #004D2C;
+    }
+
+    /* ── Hero Section ───────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 420px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.52);
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 50px 20px 60px;
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hero-content h1 {
+      font-size: 36px;
+      font-weight: 700;
+      color: #ffffff;
+      line-height: 1.3;
+      margin-bottom: 22px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+    }
+
+    @media (max-width: 580px) {
+      .hero-content h1 {
+        font-size: 24px;
+      }
+    }
+
+    /* ── Hero Tabs ──────────────────────────────────────────── */
+    .hero-tabs {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .hero-tab {
+      background: transparent;
+      color: rgba(255, 255, 255, 0.70);
+      border: none;
+      padding: 8px 24px;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      transition: all 0.18s;
+      font-family: inherit;
+    }
+
+    .hero-tab.active {
+      color: #ffffff;
+      border-bottom-color: var(--gold);
+    }
+
+    /* ── Hero Search Bar ────────────────────────────────────── */
+    .hero-search {
+      display: flex;
+      background: #ffffff;
+      border-radius: 2px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+      max-width: 820px;
+      margin: 0 auto;
+      height: 56px;
+    }
+
+    .search-agency {
+      display: flex;
+      align-items: center;
+      padding: 0 14px;
+      border-right: 1px solid #ddd;
+      min-width: 190px;
+      flex-shrink: 0;
+    }
+
+    .search-agency select {
+      border: none;
+      outline: none;
+      font-size: 13px;
+      color: #555;
+      background: transparent;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .search-input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 0 18px;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .search-go-btn {
+      background: var(--gold);
+      color: #111;
+      border: none;
+      padding: 0 22px;
+      cursor: pointer;
+      font-size: 20px;
+      transition: background 0.18s;
+      flex-shrink: 0;
+    }
+
+    .search-go-btn:hover {
+      background: var(--goldd);
+    }
+
+    /* ── Featured Services ──────────────────────────────────── */
+    .featured-section {
+      background: #F2F2F0;
+      padding: 36px 20px;
+      background-image: radial-gradient(
+        circle,
+        rgba(0, 107, 63, 0.05) 1px,
+        transparent 1px
+      );
+      background-size: 28px 28px;
+    }
+
+    .featured-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .featured-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 18px;
+    }
+
+    .featured-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #444;
+      letter-spacing: 0.08em;
+    }
+
+    .view-more {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--g);
+    }
+
+    .view-more:hover {
+      text-decoration: underline;
+    }
+
+    .featured-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .featured-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .featured-card {
+      background: #ffffff;
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      padding: 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.18s, box-shadow 0.18s;
+      color: inherit;
+    }
+
+    .featured-card:hover {
+      border-color: var(--g);
+      box-shadow: 0 2px 10px rgba(0, 107, 63, 0.10);
+    }
+
+    .featured-card .fc-icon {
+      font-size: 28px;
+      flex-shrink: 0;
+    }
+
+    .featured-card p {
+      font-size: 14px;
+      font-weight: 600;
+      color: #222;
+      line-height: 1.4;
+    }
+
+    /* ── Quick Book Section ─────────────────────────────────── */
+    .quick-book {
+      padding: 48px 20px;
+      background: #ffffff;
+      border-top: 3px solid var(--gold);
+    }
+
+    .quick-book-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .book-form-wrap {
+      background: #F2F2F0;
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      padding: 26px;
+      margin-top: 18px;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: 1fr 44px 1fr 1fr auto;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (max-width: 700px) {
+      .book-grid {
+        grid-template-columns: 1fr;
+      }
+      .swap-btn {
+        display: none;
+      }
+    }
+
+    .swap-btn {
+      width: 44px;
+      height: 44px;
+      background: var(--gl);
+      border: 1px solid #a8d5bc;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      color: var(--g);
+      cursor: pointer;
+      transition: all 0.30s;
+      user-select: none;
+    }
+
+    .swap-btn:hover {
+      background: #c8e6d5;
+      transform: rotate(180deg);
+    }
+
+    /* ── Service Categories ─────────────────────────────────── */
+    .categories {
+      border-top: 1px solid #ddd;
+    }
+
+    .categories-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 300px 1fr;
+      min-height: 380px;
+    }
+
+    @media (max-width: 800px) {
+      .categories-inner {
+        grid-template-columns: 1fr;
+      }
+      .cat-image {
+        min-height: 200px;
+      }
+    }
+
+    .cat-image {
+      position: relative;
+      background-size: cover;
+      background-position: center;
+      min-height: 380px;
+    }
+
+    .cat-image-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.75) 0%,
+        rgba(0, 0, 0, 0.18) 60%,
+        transparent 100%
+      );
+    }
+
+    .cat-image-text {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 24px;
+      color: #ffffff;
+    }
+
+    .cat-image-text h3 {
+      font-size: 20px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .cat-image-text p {
+      font-size: 13px;
+      opacity: 0.85;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border-left: 1px solid #ddd;
+    }
+
+    .cat-card {
+      padding: 24px;
+      border-bottom: 1px solid #ddd;
+      border-right: 1px solid #ddd;
+      transition: background 0.15s;
+      display: block;
+      color: inherit;
+    }
+
+    .cat-card:nth-child(2n) {
+      border-right: none;
+    }
+
+    .cat-card:hover {
+      background: var(--gl);
+    }
+
+    .cat-card h4 {
+      font-size: 14px;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 8px;
+    }
+
+    .cat-card p {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════════════════════════════════════════
+       NAVBAR
+       ═══════════════════════════════════════════════════════ -->
+  <nav class="navbar">
+    <div class="nav-inner">
+
+      <!-- Logo -->
+      <a href="index.html" class="nav-logo">
+        <span>🇬🇭</span>
+        <span class="nav-brand">GHANAPASS</span>
+      </a>
+
+      <!-- Navigation links — each links to its own page -->
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">HOME</a></li>
+        <li><a href="find-buses.html">FIND A BUS</a></li>
+        <li><a href="routes.html">ROUTES</a></li>
+        <li><a href="passenger-safety.html">SAFETY</a></li>
+        <li><a href="dashboard.html">MY TICKETS</a></li>
+        <li><a href="feedback.html">GIVE FEEDBACK</a></li>
+      </ul>
+
+      <!-- Auth buttons — updated by JS based on login state -->
+      <div class="nav-auth">
+        <a href="login.html" class="nav-login" id="navLogin">
+          LOG IN
+        </a>
+        <button
+          class="nav-signup"
+          id="navSignup"
+          onclick="window.location.href = 'login.html'"
+        >
+          SIGN UP
+        </button>
+      </div>
+
+    </div>
+  </nav>
+
+  <!-- Ghana flag colour stripe: Green | Gold | Red -->
+  <div class="stripe"></div>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       HERO SECTION — Ghana flag as background image
+       ═══════════════════════════════════════════════════════ -->
+  <section class="hero" style="background-image: url('gh.jpg');">
+
+    <!-- Dark overlay so text is readable over the image -->
+    <div class="hero-overlay"></div>
+
+    <div class="hero-content">
+
+      <!-- Main heading -->
+      <h1>
+        Welcome to Ghana's Digital<br>
+        Bus Pass &amp; Ticketing Platform
+      </h1>
+
+      <!-- Individual / Business tab switcher -->
+     
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FEATURED SERVICES
+       ═══════════════════════════════════════════════════════ -->
+  <section class="featured-section">
+    <div class="featured-inner">
+
+      <div class="featured-header">
+        <span class="featured-label">FEATURED SERVICES</span>
+        <a href="find-buses.html" class="view-more">VIEW MORE</a>
+      </div>
+
+      <div class="featured-grid">
+
+        <a href="find-buses.html" class="featured-card">
+          
+          <p>GhanaPass Bus Ticketing</p>
+        </a>
+
+        <a href="routes.html" class="featured-card">
+          <div class="fc-icon"></div>
+          <p>Browse All Routes</p>
+        </a>
+
+        <a href="dashboard.html" class="featured-card">
+          
+          <p>Check My Tickets</p>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       QUICK BOOK — Search form on the home page.
+       Clicking Search passes values to find-buses.html.
+       ═══════════════════════════════════════════════════════ -->
+  <section class="quick-book" id="bookSection">
+    <div class="quick-book-inner">
+
+      <h2 class="sec-title">Book a Bus Ticket</h2>
+      <p class="sec-sub">
+        Search available routes and reserve your seat online in minutes
+      </p>
+
+      <div class="book-form-wrap">
+        <div class="book-grid">
+
+          <!-- From city -->
+          <div class="field">
+            <label>From</label>
+            <select id="qFrom">
+              <option value="">Select departure city</option>
+              <option value="Accra">Accra</option>
+              <option value="Kumasi">Kumasi</option>
+              <option value="Tamale">Tamale</option>
+              <option value="Takoradi">Takoradi</option>
+              <option value="Cape Coast">Cape Coast</option>
+              <option value="Sunyani">Sunyani</option>
+              <option value="Ho">Ho</option>
+              <option value="Koforidua">Koforidua</option>
+            </select>
+          </div>
+
+          <!-- Swap cities button -->
+          <div class="swap-btn" onclick="swapCities()" title="Swap cities">
+            ⇄
+          </div>
+
+          <!-- To city -->
+          <div class="field">
+            <label>To</label>
+            <select id="qTo">
+              <option value="">Select destination</option>
+              <option value="Accra">Accra</option>
+              <option value="Kumasi">Kumasi</option>
+              <option value="Tamale">Tamale</option>
+              <option value="Takoradi">Takoradi</option>
+              <option value="Cape Coast">Cape Coast</option>
+              <option value="Sunyani">Sunyani</option>
+              <option value="Ho">Ho</option>
+              <option value="Koforidua">Koforidua</option>
+            </select>
+          </div>
+
+          <!-- Travel date -->
+          <div class="field">
+            <label>Travel Date</label>
+            <input type="date" id="qDate">
+          </div>
+
+          <!-- Search button -->
+          <button
+            class="btn-g"
+            onclick="goSearch()"
+            style="padding: 11px 24px; white-space: nowrap;"
+          >
+            Search Buses →
+          </button>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       SERVICE CATEGORIES — six cards, each linking to a page
+       ═══════════════════════════════════════════════════════ -->
+  <section class="categories">
+    <div class="categories-inner">
+
+      <!-- Left side: large Ghana flag image -->
+      <div class="cat-image" style="background-image: url('2d2T6.jpg');">
+        <div class="cat-image-overlay"></div>
+        <div class="cat-image-text">
+          <h3>Bus Pass Services</h3>
+          <p>Online Booking · E-Tickets · Route Planning</p>
+        </div>
+      </div>
+
+      <!-- Right side: six service category cards -->
+      <div class="cat-grid">
+
+        <a href="find-buses.html" class="cat-card">
+          <h4> Book a Ticket</h4>
+          <p>Search routes, compare operators and reserve your seat</p>
+        </a>
+
+        <a href="routes.html" class="cat-card">
+          <h4> Route Information</h4>
+          <p>Browse all routes, timetables, fares and bus operators</p>
+        </a>
+
+        <a href="passenger-safety.html" class="cat-card">
+          <h4> Passenger Safety</h4>
+          <p>Travel guidelines, passenger rights and emergency contacts</p>
+        </a>
+
+        <a href="student-discount.html" class="cat-card">
+          <h4> Student Discount</h4>
+          <p>Apply for 10% off all fares with your valid school ID</p>
+        </a>
+
+        <a href="corporate-passes.html" class="cat-card">
+          <h4> Corporate Passes</h4>
+          <p>Bulk ticket booking and travel management for organisations</p>
+        </a>
+
+        <a href="feedback.html" class="cat-card">
+          <h4> Give Feedback</h4>
+          <p>Share your experience and help us improve the platform</p>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FOOTER
+       ═══════════════════════════════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+
+      <!-- Social media icons -->
+      <div style="display: flex; gap: 16px;">
+
+        <a href="#" style="color: rgba(255,255,255,0.65);" aria-label="Twitter">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M23 3a10.9 10.9 0 0 1-3.14 1.53
+                     4.48 4.48 0 0 0-7.86 3v1
+                     A10.66 10.66 0 0 1 3 4
+                     s-4 9 5 13
+                     a11.64 11.64 0 0 1-7 2
+                     c9 5 20 0 20-11.5
+                     a4.5 4.5 0 0 0-.08-.83
+                     A7.72 7.72 0 0 0 23 3z"/>
+          </svg>
+        </a>
+
+        <a href="#" style="color: rgba(255,255,255,0.65);" aria-label="Facebook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+          </svg>
+        </a>
+
+        <a href="#" style="color: rgba(255,255,255,0.65);" aria-label="YouTube">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96
+                     C18.88 4 12 4 12 4
+                     s-6.88 0-8.59.46
+                     a2.78 2.78 0 0 0-1.95 1.96
+                     A29 29 0 0 0 1 12
+                     a29 29 0 0 0 .46 5.58
+                     A2.78 2.78 0 0 0 3.41 19.6
+                     C5.12 20 12 20 12 20
+                     s6.88 0 8.59-.46
+                     a2.78 2.78 0 0 0 1.95-1.95
+                     A29 29 0 0 0 23 12
+                     a29 29 0 0 0-.46-5.58z
+                     M9.75 15.02V8.98L15.5 12l-5.75 3.02z"/>
+          </svg>
+        </a>
+
+      </div>
+
+      <!-- Footer navigation links -->
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Terms and Conditions</a>
+        <a href="#">Help</a>
+        <a href="feedback.html">Contact</a>
+      </div>
+
+      <!-- Copyright and logo -->
+      <div class="footer-brand">
+        <span>© 2026 </span>
+        <div class="footer-logo">
+          <span>🇬🇭</span>
+          <h4>GHANAPASS</h4>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       FLOATING CHATBOT BUTTON
+       ═══════════════════════════════════════════════════════ -->
+  <button class="chat-fab" onclick="toggleChat()" title="Chat with AI assistant">
+    💬
+  </button>
+
+  <!-- Chatbot iframe — hidden until button is clicked -->
+  <div class="chat-win" id="chatWindow" style="display: none;">
+    <iframe
+      src="http://localhost:3000"
+      style="width: 100%; height: 100%; border: none;"
+      title="GhanaPass AI Assistant"
+    >
+    </iframe>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════════════════
+       JAVASCRIPT
+       ═══════════════════════════════════════════════════════ -->
+  <script>
+
+    // ─────────────────────────────────────────────────────────
+    // Update the navbar based on whether the user is logged in.
+    // If logged in: show their first name and a LOG OUT button.
+    // If logged out: show LOG IN and SIGN UP buttons.
+    // ─────────────────────────────────────────────────────────
+    (function () {
+      var session   = JSON.parse(localStorage.getItem('gp_session') || 'null');
+      var loginBtn  = document.getElementById('navLogin');
+      var signupBtn = document.getElementById('navSignup');
+
+      if (session) {
+        // User is logged in
+        var firstName        = session.displayName.split(' ')[0];
+        loginBtn.textContent = 'Hi, ' + firstName;
+        loginBtn.href        = 'dashboard.html';
+
+        // Change SIGN UP button to LOG OUT
+        signupBtn.textContent = 'LOG OUT';
+        signupBtn.onclick     = function () {
+          localStorage.removeItem('gp_session');
+          window.location.href = 'index.html';
+        };
+      }
+    })();
+
+
+    // ─────────────────────────────────────────────────────────
+    // Set today's date as the minimum selectable travel date.
+    // Runs after the page fully loads.
+    // ─────────────────────────────────────────────────────────
+    document.addEventListener('DOMContentLoaded', function () {
+      var dateInput = document.getElementById('qDate');
+      var today     = new Date().toISOString().split('T')[0];
+      dateInput.min   = today;
+      dateInput.value = today;
+    });
+
+
+    // ─────────────────────────────────────────────────────────
+    // switchTab — highlights the clicked INDIVIDUAL / BUSINESS tab
+    // ─────────────────────────────────────────────────────────
+    function switchTab(clickedBtn) {
+      var allTabs = document.querySelectorAll('.hero-tab');
+      allTabs.forEach(function (tab) {
+        tab.classList.remove('active');
+      });
+      clickedBtn.classList.add('active');
+    }
+
+
+    // ─────────────────────────────────────────────────────────
+    // swapCities — swaps the From and To dropdown values
+    // ─────────────────────────────────────────────────────────
+    function swapCities() {
+      var fromSelect = document.getElementById('qFrom');
+      var toSelect   = document.getElementById('qTo');
+      var temp       = fromSelect.value;
+      fromSelect.value = toSelect.value;
+      toSelect.value   = temp;
+    }
+
+
+    // ─────────────────────────────────────────────────────────
+    // goSearch — validates the quick-book form then navigates
+    // to find-buses.html with the selected values in the URL.
+    // find-buses.html reads these URL parameters and runs the
+    // search automatically when the page loads.
+    // ─────────────────────────────────────────────────────────
+    function goSearch() {
+      var from = document.getElementById('qFrom').value;
+      var to   = document.getElementById('qTo').value;
+      var date = document.getElementById('qDate').value;
+
+      if (!from || !to) {
+        alert('Please select both a departure city and a destination.');
+        return;
+      }
+
+      if (from === to) {
+        alert('Departure and destination cannot be the same city.');
+        return;
+      }
+
+      // Build the URL with search parameters
+      var url = 'find-buses.html'
+              + '?from=' + encodeURIComponent(from)
+              + '&to='   + encodeURIComponent(to)
+              + '&date=' + encodeURIComponent(date);
+
+      window.location.href = url;
+    }
+
+
+    // ─────────────────────────────────────────────────────────
+    // toggleChat — opens or closes the chatbot window
+    // ─────────────────────────────────────────────────────────
+    function toggleChat() {
+      var chatWindow = document.getElementById('chatWindow');
+      var chatBtn    = document.querySelector('.chat-fab');
+      var isOpen     = chatWindow.style.display === 'block';
+
+      chatWindow.style.display = isOpen ? 'none' : 'block';
+      chatBtn.textContent      = isOpen ? '💬'   : '✕';
+    }
+
+  </script>
+
+</body>
+</html>
+

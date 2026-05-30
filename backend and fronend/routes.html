@@ -1,0 +1,381 @@
+<!-- ================================================================
+     GhanaPass — routes.html
+     Route Information: timetables, fares, operators
+     ================================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Route Information — GhanaPass</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-banner {
+      background: var(--green);
+      padding: 32px 24px;
+    }
+    .page-banner-inner { max-width: 1100px; margin: 0 auto; }
+    .page-banner h1 { color: #fff; font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+    .page-banner p  { color: rgba(255,255,255,0.78); font-size: 14px; }
+
+    .content-wrap { max-width: 1100px; margin: 0 auto; padding: 36px 24px 60px; }
+
+    /* Filter bar */
+    .filter-bar {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      padding: 18px 22px;
+      margin-bottom: 28px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+    .filter-bar .form-group { flex: 1; min-width: 140px; }
+    .btn-filter {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 11px 26px;
+      border-radius: 2px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    .btn-filter:hover { background: var(--green-dark); }
+    .btn-clear {
+      background: #fff;
+      color: #555;
+      border: 1px solid #ddd;
+      padding: 11px 18px;
+      border-radius: 2px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .btn-clear:hover { border-color: #999; }
+
+    /* Region tabs */
+    .region-tabs {
+      display: flex;
+      gap: 0;
+      margin-bottom: 22px;
+      border-bottom: 2px solid #ddd;
+      overflow-x: auto;
+    }
+    .rtab {
+      padding: 10px 20px;
+      font-size: 13px;
+      font-weight: 600;
+      color: #666;
+      cursor: pointer;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      white-space: nowrap;
+      background: none;
+      border-top: none;
+      border-left: none;
+      border-right: none;
+      transition: color 0.15s;
+    }
+    .rtab.active { color: var(--green); border-bottom-color: var(--gold); }
+    .rtab:hover  { color: var(--green); }
+
+    /* Route table */
+    .route-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #fff;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+    .route-table thead tr {
+      background: var(--green);
+      color: #fff;
+    }
+    .route-table th {
+      padding: 13px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .route-table tbody tr {
+      border-bottom: 1px solid #eee;
+      transition: background 0.15s;
+    }
+    .route-table tbody tr:hover { background: #f8fffe; }
+    .route-table td {
+      padding: 14px 16px;
+      font-size: 13.5px;
+      color: #333;
+      vertical-align: middle;
+    }
+    .route-name { font-weight: 700; color: var(--green); }
+    .fare-badge {
+      background: #e8f5ee;
+      color: var(--green);
+      border: 1px solid #a8d5bc;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .op-tag {
+      display: inline-block;
+      background: #f2f2f0;
+      border: 1px solid #ddd;
+      padding: 3px 8px;
+      border-radius: 2px;
+      font-size: 11px;
+      color: #555;
+      margin: 2px 2px;
+    }
+    .btn-booksmall {
+      background: var(--green);
+      color: #fff;
+      border: none;
+      padding: 7px 16px;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      transition: background 0.2s;
+    }
+    .btn-booksmall:hover { background: var(--green-dark); }
+
+    /* Info cards */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-top: 36px;
+    }
+    .info-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-top: 3px solid var(--gold);
+      border-radius: 2px;
+      padding: 22px;
+    }
+    .info-card h3 { font-size: 15px; font-weight: 700; color: var(--green); margin-bottom: 10px; }
+    .info-card p  { font-size: 13px; color: #666; line-height: 1.65; }
+    .info-card ul { margin: 8px 0 0 16px; }
+    .info-card li { font-size: 13px; color: #666; margin-bottom: 5px; line-height: 1.5; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="coat-of-arms">🇬🇭</div>
+        <span class="site-name">GHANAPASS<span class="site-dot">.GOV</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="book-a-ride.html">BOOK A RIDE</a></li>
+        <li><a href="routes.html" style="color:var(--green);border-bottom:2px solid var(--gold)">ROUTES</a></li>
+        <li><a href="dashboard.html">MY TICKETS</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="login.html" class="btn-login">LOG IN</a>
+        <a href="login.html" class="btn-signup">SIGN UP</a>
+      </div>
+    </div>
+  </nav>
+  <div style="height:4px;background:linear-gradient(to right,#006B3F,#FCD116,#CE1126)"></div>
+
+  <!-- Banner -->
+  <div class="page-banner">
+    <div class="page-banner-inner">
+      <h1> Route Information</h1>
+      <p>Browse all available bus routes, departure times, travel durations, and fares</p>
+    </div>
+  </div>
+
+  
+
+    <!-- Region tabs -->
+    <div class="region-tabs">
+      <button class="rtab active" onclick="setRegion(this,'all')">All Routes</button>
+      <button class="rtab" onclick="setRegion(this,'south')">Southern Ghana</button>
+      <button class="rtab" onclick="setRegion(this,'north')">Northern Ghana</button>
+      <button class="rtab" onclick="setRegion(this,'west')">Western Region</button>
+      <button class="rtab" onclick="setRegion(this,'east')">Eastern Region</button>
+    </div>
+
+    <!-- Route table -->
+    <div style="overflow-x:auto">
+      <table class="route-table" id="routeTable">
+        <thead>
+          <tr>
+            <th>Route</th>
+            <th>Departure Times</th>
+            <th>Duration</th>
+            <th>Operators</th>
+            <th>Fare (from)</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="routeTableBody">
+          <!-- Filled by JS -->
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Info cards -->
+    <div class="info-grid">
+      <div class="info-card">
+        <h3>Luggage Allowance</h3>
+        <p>Standard allowance per passenger:</p>
+        <ul>
+          <li>1 large bag (max 20 kg) — free</li>
+          <li>1 small carry-on bag — free</li>
+          <li>Extra luggage — GH₵ 10–30 per piece</li>
+          <li>Oversized items — contact operator</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3> Journey Times</h3>
+        <p>Estimated travel durations depend on road conditions. Allow extra time during:</p>
+        <ul>
+          <li>Market days (Wednesdays &amp; Saturdays)</li>
+          <li>Public holidays</li>
+          <li>Rainy season (May–October)</li>
+          <li>Peak hours (6–9am, 4–7pm)</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3> Ticket Pricing</h3>
+        <p>Prices vary by:</p>
+        <ul>
+          <li>Route distance and demand</li>
+          <li>Bus class (regular / premium)</li>
+          <li>Time of booking (early = cheaper)</li>
+          <li>Student discount: 10% off (valid ID required)</li>
+        </ul>
+      </div>
+      <div class="info-card">
+        <h3> Bus Operators</h3>
+        <ul>
+          <li><strong>VIP Jeoun</strong> — premium long distance</li>
+          <li><strong>STC Coaches</strong> — government operator</li>
+          <li><strong>Metro Mass</strong> — affordable intercity</li>
+          <li><strong>OA Travel</strong> — northern routes</li>
+          <li><strong>STC Premium</strong> — first class service</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#">About</a><a href="#">Terms and Conditions</a>
+        <a href="#">Help</a><a href="#">Contact</a>
+      </div>
+      <div class="footer-brand">
+        <span>© 2026 - Government of Ghana</span>
+        <div class="footer-logo">
+          <span class="footer-flag">🇬🇭</span>
+          <span class="footer-site-name">GHANAPASS<span>.GOV</span></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="chat-fab" onclick="toggleChat()">💬</button>
+  <div class="chat-window" id="chatWindow" style="display:none">
+    <iframe src="http://localhost:3000" style="width:100%;height:100%;border:none"></iframe>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const w = document.getElementById('chatWindow');
+      w.style.display = w.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // ── All routes data ───────────────────────────────────────
+    const ROUTES = [
+      { from:'Accra', to:'Kumasi',    times:'6:00 AM, 8:00 AM, 10:00 AM, 2:00 PM', duration:'5h', operators:['VIP Jeoun','STC'], fare:120,  region:'south' },
+      { from:'Accra', to:'Takoradi',  times:'7:30 AM, 9:30 AM, 12:00 PM',          duration:'4h', operators:['STC','Metro Mass'],  fare:100,  region:'west'  },
+      { from:'Accra', to:'Cape Coast',times:'6:00 AM, 8:00 AM, 10:00 AM, 4:00 PM', duration:'2.5h',operators:['Metro Mass','STC'], fare:60,  region:'south' },
+      { from:'Accra', to:'Tamale',    times:'6:30 AM, 8:00 AM',                    duration:'9h', operators:['STC Premium','OA'],  fare:180, region:'north' },
+      { from:'Accra', to:'Ho',        times:'7:00 AM, 11:00 AM',                   duration:'3h', operators:['Metro Mass'],        fare:90,  region:'east'  },
+      { from:'Accra', to:'Koforidua', times:'6:00 AM, 9:00 AM, 12:00 PM',          duration:'2h', operators:['VIP Jeoun'],         fare:50,  region:'east'  },
+      { from:'Kumasi',to:'Accra',     times:'5:30 AM, 7:00 AM, 9:00 AM, 1:00 PM',  duration:'5h', operators:['VIP Jeoun','STC'],   fare:120,  region:'south' },
+      { from:'Kumasi',to:'Tamale',    times:'7:00 AM, 9:00 AM',                    duration:'6h', operators:['OA Travel'],         fare:150,  region:'north' },
+      { from:'Kumasi',to:'Sunyani',   times:'7:00 AM, 11:00 AM, 3:00 PM',          duration:'2h', operators:['Metro Mass'],        fare:50,  region:'west'  },
+      { from:'Takoradi',to:'Accra',   times:'6:00 AM, 8:00 AM, 10:00 AM',          duration:'4h', operators:['STC','Metro Mass'],  fare:100,  region:'west'  },
+      { from:'Cape Coast',to:'Accra', times:'6:00 AM, 9:00 AM, 11:00 AM, 2:00 PM', duration:'2.5h',operators:['Metro Mass'],      fare:60,  region:'south' },
+      { from:'Tamale',to:'Accra',     times:'5:00 AM, 7:00 AM',                    duration:'9h', operators:['STC Premium','OA'],  fare:180, region:'north' },
+    ];
+
+    let currentRegion = 'all';
+
+    function renderTable(routes) {
+      const tbody = document.getElementById('routeTableBody');
+      if (!routes.length) {
+        tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:40px;color:#999">No routes match your filters.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = routes.map(r => `
+        <tr>
+          <td>
+            <div class="route-name">${r.from} → ${r.to}</div>
+          </td>
+          <td style="font-size:12.5px;color:#555">${r.times}</td>
+          <td><strong>${r.duration}</strong></td>
+          <td>${r.operators.map(o => `<span class="op-tag">${o}</span>`).join('')}</td>
+          <td><span class="fare-badge">GH₵ ${r.fare}</span></td>
+          <td>
+            <button class="btn-booksmall"
+              onclick="window.location.href='book-a-ride.html'">
+              Book
+            </button>
+          </td>
+        </tr>`).join('');
+    }
+
+    function filterRoutes() {
+      const from  = document.getElementById('filterFrom').value;
+      const to    = document.getElementById('filterTo').value;
+      const op    = document.getElementById('filterOp').value;
+      const fare  = document.getElementById('filterFare').value;
+
+      let filtered = ROUTES.filter(r => {
+        if (currentRegion !== 'all' && r.region !== currentRegion) return false;
+        if (from && r.from !== from) return false;
+        if (to   && r.to   !== to)   return false;
+        if (op   && !r.operators.includes(op)) return false;
+        if (fare && r.fare > parseInt(fare))    return false;
+        return true;
+      });
+      renderTable(filtered);
+    }
+
+    function clearFilters() {
+      ['filterFrom','filterTo','filterOp'].forEach(id => document.getElementById(id).value = '');
+      document.getElementById('filterFare').value = '';
+      filterRoutes();
+    }
+
+    function setRegion(btn, region) {
+      document.querySelectorAll('.rtab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentRegion = region;
+      filterRoutes();
+    }
+
+    // Initial render
+    renderTable(ROUTES);
+  </script>
+</body>
+</html>

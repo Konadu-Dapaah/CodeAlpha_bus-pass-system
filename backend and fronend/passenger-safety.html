@@ -1,0 +1,374 @@
+<!-- ================================================================
+     GhanaPass — passenger-safety.html
+     ================================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passenger Safety — GhanaPass</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .page-banner          { background: var(--green); padding: 32px 24px; }
+    .page-banner-inner    { max-width: 1000px; margin: 0 auto; }
+    .page-banner h1       { color: #fff; font-size: 26px; font-weight: 700; margin-bottom: 4px; }
+    .page-banner p        { color: rgba(255,255,255,0.78); font-size: 14px; }
+    .content-wrap         { max-width: 1000px; margin: 0 auto; padding: 40px 24px 70px; }
+
+    /* Alert banner */
+    .alert-banner {
+      background: #fff8e1;
+      border: 1px solid var(--gold);
+      border-left: 5px solid var(--gold);
+      border-radius: 2px;
+      padding: 16px 20px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .alert-banner .al-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+    .alert-banner p         { font-size: 13.5px; color: #7D6608; line-height: 1.6; }
+
+    /* Section with icon heading */
+    .safety-section         { margin-bottom: 38px; }
+    .safety-section-header  {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold);
+    }
+    .safety-icon-bg {
+      width: 44px;
+      height: 44px;
+      background: var(--green);
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .safety-section-header h2 {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--green);
+    }
+
+    /* Cards grid */
+    .safety-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+    .safety-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      padding: 20px;
+      box-shadow: 0 1px 5px rgba(0,0,0,0.06);
+    }
+    .safety-card .sc-icon { font-size: 28px; margin-bottom: 10px; }
+    .safety-card h4       { font-size: 14px; font-weight: 700; color: #111; margin-bottom: 8px; }
+    .safety-card p        { font-size: 13px; color: #666; line-height: 1.65; }
+
+    /* Checklist */
+    .checklist         { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .checklist li      {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13.5px;
+      color: #444;
+      line-height: 1.6;
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      padding: 12px 16px;
+    }
+    .checklist li .ck-icon {
+      width: 22px;
+      height: 22px;
+      background: var(--green);
+      color: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* Emergency contacts */
+    .emergency-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+    }
+    .emergency-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-top: 4px solid var(--red);
+      border-radius: 2px;
+      padding: 18px;
+      text-align: center;
+    }
+    .emergency-card .ec-icon { font-size: 30px; margin-bottom: 8px; }
+    .emergency-card h4       { font-size: 13px; font-weight: 700; color: #111; margin-bottom: 6px; }
+    .emergency-card .phone   { font-size: 22px; font-weight: 700; color: var(--red); }
+    .emergency-card p        { font-size: 11px; color: #888; margin-top: 4px; }
+
+    /* Rights table */
+    .rights-table { width: 100%; border-collapse: collapse; background: #fff; }
+    .rights-table th {
+      background: var(--green);
+      color: #fff;
+      padding: 12px 16px;
+      text-align: left;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+    .rights-table td { padding: 12px 16px; font-size: 13.5px; color: #333; border-bottom: 1px solid #eee; }
+    .rights-table tr:hover td { background: #f8fffe; }
+    .tag-yes { color: var(--green); font-weight: 700; }
+    .tag-no  { color: var(--red);   font-weight: 700; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="coat-of-arms">🇬🇭</div>
+        <span class="site-name">GHANAPASS<span class="site-dot">.GOV</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="book-a-ride.html">BOOK A RIDE</a></li>
+        <li><a href="routes.html">ROUTES</a></li>
+        <li><a href="dashboard.html">MY TICKETS</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="login.html" class="btn-login">LOG IN</a>
+        <a href="login.html" class="btn-signup">SIGN UP</a>
+      </div>
+    </div>
+  </nav>
+  <div style="height:4px;background:linear-gradient(to right,#006B3F,#FCD116,#CE1126)"></div>
+
+  <!-- Banner -->
+  <div class="page-banner">
+    <div class="page-banner-inner">
+      <h1>🛡 Passenger Safety</h1>
+      <p>Your safety is our top priority — guidelines, rights, and emergency contacts</p>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+
+    <!-- Alert -->
+    <div class="alert-banner">
+      
+      <p>
+        <strong>Important:</strong> Always travel with a valid government-issued ID.
+        Report any safety concerns immediately to the bus driver, conductor, or call the
+        GhanaPass Safety Hotline: <strong>911</strong>
+      </p>
+    </div>
+
+    <!-- Section 1: Before You Travel -->
+    <div class="safety-section">
+      <div class="safety-section-header">
+      
+        <h2>Before You Travel</h2>
+      </div>
+      <ul class="checklist">
+        <li><div class="ck-icon"></div>Book your ticket online and keep your Ticket ID — do not share it with strangers</li>
+        <li><div class="ck-icon"></div>Carry a valid national ID (Ghana Card, passport, voter ID) — you will be asked to verify at the terminal</li>
+        <li><div class="ck-icon"></div>Arrive at the terminal at least 30 minutes before departure</li>
+        <li><div class="ck-icon"></div>Check your bus company's luggage policy before packing</li>
+        <li><div class="ck-icon"></div>Share your travel itinerary with a trusted family member or friend</li>
+        <li><div class="ck-icon"></div>Keep your phone charged before boarding</li>
+        <li><div class="ck-icon"></div>Avoid travelling with large amounts of cash — use Mobile Money where possible</li>
+      </ul>
+    </div>
+
+    <!-- Section 2: On the Bus -->
+    <div class="safety-section">
+      <div class="safety-section-header">
+  
+        <h2>On the Bus</h2>
+      </div>
+      <div class="safety-grid">
+        <div class="safety-card">
+      
+          <h4>Sit in Your Assigned Seat</h4>
+          <p>Your e-ticket confirms your seat number. Do not swap seats without conductor approval.</p>
+        </div>
+        <div class="safety-card">
+        
+          <h4>Secure Your Belongings</h4>
+          <p>Keep valuables in your carry-on bag. Do not leave bags unattended at stops.</p>
+        </div>
+        <div class="safety-card">
+        
+          <h4>No Unauthorised Stops</h4>
+          <p>Do not ask the driver to stop outside of official terminals or designated stops.</p>
+        </div>
+        <div class="safety-card">
+          
+          <h4>No Smoking or Alcohol</h4>
+          <p>Smoking and consuming alcohol on board is strictly prohibited on all GhanaPass operators.</p>
+        </div>
+        <div class="safety-card">
+          
+          <h4>Emergency Exits</h4>
+          <p>Locate emergency exits on boarding. In an emergency, follow the conductor's instructions calmly.</p>
+        </div>
+        <div class="safety-card">
+          <div class="sc-icon">🐾</div>
+          <h4>No Live Animals</h4>
+          <p>Live animals are not permitted in the passenger cabin. Contact your operator for cargo options.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section 3: Passenger Rights -->
+    <div class="safety-section">
+      <div class="safety-section-header">
+        
+        <h2>Your Passenger Rights</h2>
+      </div>
+      <div style="overflow-x:auto">
+        <table class="rights-table">
+          <thead>
+            <tr>
+              <th>Right</th>
+              <th>When It Applies</th>
+              <th>Entitled?</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Full refund on cancellation</td>
+              <td>Cancelled 3+ hours before departure</td>
+              <td class="tag-yes">Yes</td>
+            </tr>
+            <tr>
+              <td>50% refund on cancellation</td>
+              <td>Cancelled 1–3 hours before departure</td>
+              <td class="tag-yes"> Yes</td>
+            </tr>
+            <tr>
+              <td>Refund if bus is cancelled by operator</td>
+              <td>Operator-initiated cancellation</td>
+              <td class="tag-yes"> Yes — full refund</td>
+            </tr>
+            <tr>
+              <td>Compensation for delays over 2 hours</td>
+              <td>Operator-caused delay</td>
+              <td class="tag-yes"> GH₵ 20 travel voucher</td>
+            </tr>
+            <tr>
+              <td>Refund for no-shows</td>
+              <td>Passenger misses the bus</td>
+              <td class="tag-no"> No refund</td>
+            </tr>
+            <tr>
+              <td>Luggage compensation for damage/loss</td>
+              <td>Damage caused by operator</td>
+              <td class="tag-yes"> Up to GH₵ 200</td>
+            </tr>
+            <tr>
+              <td>Right to complain</td>
+              <td>Any service issue</td>
+              <td class="tag-yes"> Online or hotline</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Section 4: Emergency Contacts -->
+    <div class="safety-section">
+      <div class="safety-section-header">
+  
+        <h2>Emergency Contacts</h2>
+      </div>
+      <div class="emergency-grid">
+        <div class="emergency-card">
+          <div class="ec-icon"></div>
+          <h4>Ghana Police Service</h4>
+          <div class="phone">191</div>
+          <p>For crime, theft, or security threats</p>
+        </div>
+        <div class="emergency-card">
+          
+          <h4>Ambulance Service</h4>
+          <div class="phone">193</div>
+          <p>Medical emergencies and accidents</p>
+        </div>
+        <div class="emergency-card">
+          
+          <h4>Fire Service</h4>
+          <div class="phone">192</div>
+          <p>Fire or vehicle fire emergencies</p>
+        </div>
+        <div class="emergency-card">
+        
+          <h4>GhanaPass Hotline</h4>
+          <div class="phone">0800-GP</div>
+          <p>Booking issues, safety reports, complaints</p>
+        </div>
+        <div class="emergency-card">
+    
+          <h4>NHIS Helpline</h4>
+          <div class="phone">0302-682-032</div>
+          <p>Health insurance and hospital referrals</p>
+        </div>
+        <div class="emergency-card">
+      
+          <h4>National Emergency</h4>
+          <div class="phone">999</div>
+          <p>All-in-one emergency response line</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#">About</a><a href="#">Terms and Conditions</a>
+        <a href="#">Help</a><a href="#">Contact</a>
+      </div>
+      <div class="footer-brand">
+        <span>© 2026 - Government of Ghana</span>
+        <div class="footer-logo">
+          <span class="footer-flag">🇬🇭</span>
+          <span class="footer-site-name">GHANAPASS<span>.GOV</span></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="chat-fab" onclick="toggleChat()">💬</button>
+  <div class="chat-window" id="chatWindow" style="display:none">
+    <iframe src="http://localhost:3000" style="width:100%;height:100%;border:none"></iframe>
+  </div>
+  <script>
+    function toggleChat() {
+      const w = document.getElementById('chatWindow');
+      w.style.display = w.style.display === 'block' ? 'none' : 'block';
+    }
+  </script>
+</body>
+</html>

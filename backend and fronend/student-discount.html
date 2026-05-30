@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Student Discount — GhanaPass</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .disc-hero{background:#fff;border:1px solid var(--border);border-radius:2px;padding:36px;margin-bottom:28px;display:flex;align-items:center;gap:32px;flex-wrap:wrap;box-shadow:var(--shadow)}
+    .disc-badge{width:120px;height:120px;background:var(--g);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;box-shadow:0 4px 16px rgba(0,107,63,.3)}
+    .disc-badge .pct{font-size:42px;font-weight:900;color:var(--gold);line-height:1}
+    .disc-badge .sub{font-size:12px;color:rgba(255,255,255,.85);margin-top:4px;text-align:center}
+    .disc-text h2{font-size:24px;font-weight:700;color:var(--g);margin-bottom:8px}
+    .disc-text p{font-size:14px;color:#555;line-height:1.7;max-width:500px}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-bottom:28px}
+    @media(max-width:700px){.two-col{grid-template-columns:1fr}}
+    .info-block{background:#fff;border:1px solid var(--border);border-radius:2px;padding:22px;box-shadow:var(--shadow)}
+    .info-block h3{font-size:16px;font-weight:700;color:var(--g);margin-bottom:14px;padding-bottom:8px;border-bottom:2px solid var(--gold);display:inline-block}
+    .info-block ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+    .info-block li{display:flex;align-items:flex-start;gap:8px;font-size:13.5px;color:#444;line-height:1.55}
+    .info-block li::before{content:'●';color:var(--gold);flex-shrink:0;margin-top:2px}
+    .app-form{background:#fff;border:1px solid var(--border);border-radius:2px;padding:32px;box-shadow:var(--shadow)}
+    .app-form h2{font-size:20px;font-weight:700;color:var(--g);margin-bottom:6px}
+    .app-form .sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+    .success-box{display:none;background:var(--gl);border:1px solid #a8d5bc;border-left:5px solid var(--g);border-radius:2px;padding:24px;text-align:center;margin-top:20px}
+    .success-box .si{font-size:44px;margin-bottom:12px}
+    .success-box h3{font-size:18px;font-weight:700;color:var(--g);margin-bottom:8px}
+    .success-box p{font-size:13.5px;color:#555;line-height:1.7}
+    .ref-box{font-family:monospace;font-size:15px;font-weight:700;color:var(--g);background:var(--gl);border:1px solid #a8d5bc;padding:7px 16px;border-radius:2px;display:inline-block;margin:10px 0}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="nav-logo"><span>🇬🇭</span><span class="nav-brand">GHANAPASS<span>.GOV</span></span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">HOME</a></li>
+      <li><a href="find-buses.html">FIND A BUS</a></li>
+      <li><a href="routes.html">ROUTES</a></li>
+      <li><a href="passenger-safety.html">SAFETY</a></li>
+      <li><a href="dashboard.html">MY TICKETS</a></li>
+    </ul>
+    <div class="nav-auth">
+      <a href="login.html" class="nav-login" id="navLogin">LOG IN</a>
+      <button class="nav-signup" id="navSignup" onclick="window.location.href='login.html'">SIGN UP</button>
+    </div>
+  </div>
+</nav>
+<div class="stripe"></div>
+
+<div class="page-banner"><div class="inner"><h1> Student Discount</h1><p>Eligible students save 10% on all bus fares across the GhanaPass network</p></div></div>
+
+<div class="wrap">
+
+  <!-- Discount hero -->
+  <div class="disc-hero">
+    <div class="disc-badge"><div class="pct">10%</div><div class="sub">OFF ALL<br>FARES</div></div>
+    <div class="disc-text">
+      <h2>Student Travel Discount Programme</h2>
+      <p>The Government of Ghana offers a <strong>10% discount</strong> on all intercity bus fares for verified students. Apply once — the discount is applied automatically every time you book with your registered student account. Valid at all partner operators nationwide.</p>
+    </div>
+  </div>
+
+  <!-- Eligibility + Benefits -->
+  <div class="two-col">
+    <div class="info-block">
+      <h3>Who is Eligible?</h3>
+      <ul>
+        <li>Students at accredited Ghanaian universities (UG, KNUST, UCC, UDS, etc.)</li>
+        <li>Polytechnic and technical institute students</li>
+        <li>Senior High School (SHS) students with a valid school ID</li>
+        <li>TVET / Vocational institution students</li>
+        <li>Full-time students only — part-time not eligible</li>
+        <li>Valid, non-expired student ID required</li>
+        <li>One application per student — duplicates are rejected</li>
+      </ul>
+    </div>
+    <div class="info-block">
+      <h3>Discount Benefits</h3>
+      <ul>
+        <li>10% off all intercity routes — no cap on savings</li>
+        <li>Discount applied automatically at checkout after verification</li>
+        <li>Works with all partner operators (VIP, STC, Metro Mass, OA)</li>
+        <li>Valid for 12 months — renewable each academic year</li>
+        <li>Up to 4 seats per booking at the discounted rate</li>
+        <li>Fully refundable if booking is cancelled on time</li>
+        <li>Processing time: 24–48 hours after application</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- How to apply -->
+  <div class="info-block" style="margin-bottom:28px">
+    <h3>How to Apply</h3>
+    <div class="step-list" style="margin-top:12px">
+      <div class="step-item"><div class="step-num">1</div><div><h4>Create a GhanaPass account</h4><p>Sign up at the login page with your student email address.</p></div></div>
+      <div class="step-item"><div class="step-num">2</div><div><h4>Fill in the application form below</h4><p>Provide your full name, institution, student ID number, and year of study.</p></div></div>
+      <div class="step-item"><div class="step-num">3</div><div><h4>Upload your student ID</h4><p>Upload a clear photo of your valid student ID card (JPG or PNG, under 2MB).</p></div></div>
+      <div class="step-item"><div class="step-num">4</div><div><h4>Wait for verification (24–48 hours)</h4><p>Our team verifies your application. You will receive a confirmation email when approved.</p></div></div>
+      <div class="step-item"><div class="step-num">5</div><div><h4>Discount activated automatically</h4><p>Once approved, your 10% discount applies every time you book while logged in.</p></div></div>
+    </div>
+  </div>
+
+  <!-- APPLICATION FORM -->
+  <div class="app-form" id="appForm">
+    <h2> Student Discount Application</h2>
+    <p class="sub">All fields are required. Your application is saved and reviewed within 24–48 hours.</p>
+
+    <div class="alert alert-err" id="appErr"></div>
+
+    <div class="field-row">
+      <div class="field"><label>First Name</label><input type="text" id="aFirst" placeholder="e.g. Ama"></div>
+      <div class="field"><label>Last Name</label><input type="text" id="aLast" placeholder="e.g. Owusu"></div>
+    </div>
+    <div class="field-row">
+      <div class="field"><label>Student Email</label><input type="email" id="aEmail" placeholder="you@stu.ug.edu.gh"></div>
+      <div class="field"><label>Phone Number</label><input type="tel" id="aPhone" placeholder="0XX XXX XXXX"></div>
+    </div>
+    <div class="field-row">
+      <div class="field">
+        <label>Institution / School</label>
+        <select id="aInst">
+          <option value="">Select your institution</option>
+          <optgroup label="Universities">
+            <option>University of Ghana (UG)</option>
+            <option>KNUST</option>
+            <option>University of Cape Coast (UCC)</option>
+            <option>University for Development Studies (UDS)</option>
+            <option>UENR</option>
+            <option>GIMPA</option>
+            <option>Ashesi University</option>
+            <option>Other University</option>
+          </optgroup>
+          <optgroup label="Technical / Polytechnic">
+            <option>Accra Technical University</option>
+            <option>Kumasi Technical University</option>
+            <option>Takoradi Technical University</option>
+            <option>Other Technical Institute</option>
+          </optgroup>
+          <optgroup label="SHS / TVET">
+            <option>Senior High School (SHS)</option>
+            <option>TVET / Vocational Institution</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="field">
+        <label>Year of Study</label>
+        <select id="aYear">
+          <option value="">Select year</option>
+          <option>Year 1</option><option>Year 2</option>
+          <option>Year 3</option><option>Year 4</option><option>Postgraduate</option>
+        </select>
+      </div>
+    </div>
+    <div class="field"><label>Student ID Number</label><input type="text" id="aStudId" placeholder="e.g. 10823456"></div>
+
+    <!-- File upload -->
+    <div class="field">
+      <label>Upload Student ID Card (JPG or PNG, max 2MB)</label>
+      <label class="upload-box" for="aFile">
+        <div style="font-size:30px;margin-bottom:8px">📎</div>
+        <p><strong>Click to upload</strong> your student ID photo</p>
+        <p id="fileName" style="margin-top:8px;font-size:12px;color:var(--g)"></p>
+        <input type="file" id="aFile" accept="image/*" onchange="showFile(this)">
+      </label>
+    </div>
+
+    <div class="tc-row">
+      <input type="checkbox" id="aTc">
+      <label for="aTc">I confirm that the information provided is accurate and my student ID is valid and current.</label>
+    </div>
+
+    <button class="btn-g full" id="appBtn" onclick="submitApp()">SUBMIT APPLICATION</button>
+
+    <!-- Success message shown after submission -->
+    <div class="success-box" id="appSuccess">
+      <div class="si"></div>
+      <h3>Application Submitted!</h3>
+      <div class="ref-box" id="appRef"></div>
+      <p>Your student discount application has been received. Our team will review your student ID and send a confirmation email to <strong id="appEmailConf"></strong> within <strong>24–48 hours</strong>.</p>
+      <p style="margin-top:10px;font-weight:600;color:var(--g)">Once approved, your 10% discount will be activated automatically when you log in to book.</p>
+      <a href="find-buses.html" class="btn-g" style="display:inline-block;margin-top:18px;padding:11px 26px">Find & Book a Bus →</a>
+    </div>
+  </div>
+
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-links"><a href="#">About</a><a href="#">Terms and Conditions</a><a href="#">Help</a><a href="#">Contact</a></div>
+    <div class="footer-brand">
+      <span>© 2026 - Government of Ghana</span>
+      <div class="footer-logo"><span>🇬🇭</span><h4>GHANAPASS<span>.GOV</span></h4></div>
+    </div>
+  </div>
+</footer>
+
+<button class="chat-fab" onclick="tC()">💬</button>
+<div class="chat-win" id="cw" style="display:none"><iframe src="http://localhost:3000" style="width:100%;height:100%;border:none"></iframe></div>
+
+<script>
+// Update navbar
+(function(){const s=JSON.parse(localStorage.getItem('gp_session')||'null');if(s){const n=document.getElementById('navLogin');n.textContent='Hi, '+s.displayName.split(' ')[0];n.href='dashboard.html';const su=document.getElementById('navSignup');su.textContent='LOG OUT';su.onclick=()=>{localStorage.removeItem('gp_session');window.location.href='index.html';}}})();
+
+window.showFile = function(input) {
+  if (input.files && input.files[0]) {
+    document.getElementById('fileName').textContent = '' + input.files[0].name;
+  }
+};
+
+function showAlert(id, msg) {
+  const el = document.getElementById(id);
+  el.textContent = msg; el.className = 'alert alert-err show';
+}
+
+// ── SUBMIT APPLICATION ────────────────────────────────────────
+// Application is saved to localStorage and a reference number shown.
+// In production this would send data to a backend / email system.
+window.submitApp = function() {
+  const first  = document.getElementById('aFirst').value.trim();
+  const last   = document.getElementById('aLast').value.trim();
+  const email  = document.getElementById('aEmail').value.trim();
+  const phone  = document.getElementById('aPhone').value.trim();
+  const inst   = document.getElementById('aInst').value;
+  const year   = document.getElementById('aYear').value;
+  const sid    = document.getElementById('aStudId').value.trim();
+  const file   = document.getElementById('aFile').files[0];
+  const tc     = document.getElementById('aTc').checked;
+  const errDiv = document.getElementById('appErr');
+  errDiv.className = 'alert';
+
+  if (!first || !last)   { showAlert('appErr','Please enter your full name.'); return; }
+  if (!email || !email.includes('@')) { showAlert('appErr',' Please enter a valid email address.'); return; }
+  if (!phone)            { showAlert('appErr',' Please enter your phone number.'); return; }
+  if (!inst)             { showAlert('appErr',' Please select your institution.'); return; }
+  if (!year)             { showAlert('appErr',' Please select your year of study.'); return; }
+  if (!sid)              { showAlert('appErr',' Please enter your student ID number.'); return; }
+  if (!file)             { showAlert('appErr',' Please upload a photo of your student ID card.'); return; }
+  if (file.size > 2097152) { showAlert('appErr','File is too large. Maximum size is 2MB.'); return; }
+  if (!tc)               { showAlert('appErr','Please confirm that your information is accurate.'); return; }
+
+  // Generate reference number
+  const ref = 'SD-' + Date.now().toString(36).toUpperCase();
+
+  // Save application to localStorage
+  const apps = JSON.parse(localStorage.getItem('gp_student_apps') || '[]');
+  apps.push({
+    ref, firstName:first, lastName:last, email, phone,
+    institution:inst, yearOfStudy:year, studentId:sid,
+    status:'pending', submittedAt:new Date().toISOString()
+  });
+  localStorage.setItem('gp_student_apps', JSON.stringify(apps));
+
+  // Show success
+  document.getElementById('appRef').textContent = ref;
+  document.getElementById('appEmailConf').textContent = email;
+  document.getElementById('appSuccess').style.display = 'block';
+  document.getElementById('appBtn').disabled = true;
+  document.getElementById('appBtn').textContent = 'Application Submitted';
+  document.getElementById('appSuccess').scrollIntoView({ behavior:'smooth' });
+};
+
+window.tC = function(){const w=document.getElementById('cw');w.style.display=w.style.display==='block'?'none':'block';};
+</script>
+</body>
+</html>

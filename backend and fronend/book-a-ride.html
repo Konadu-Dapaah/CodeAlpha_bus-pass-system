@@ -1,0 +1,615 @@
+<!-- ================================================================
+     GhanaPass — book-a-ride.html
+     Full booking flow: Search → Select → Book
+     ================================================================ -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Ride — GhanaPass</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    /* ── Page-specific styles ── */
+    .page-banner {
+      background: var(--green);
+      padding: 32px 24px;
+    }
+    .page-banner-inner {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    .page-banner h1 {
+      color: #fff;
+      font-size: 26px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .page-banner p {
+      color: rgba(255,255,255,0.78);
+      font-size: 14px;
+    }
+
+    /* ── Step indicator ── */
+    .steps {
+      background: #fff;
+      border-bottom: 1px solid #ddd;
+      padding: 0;
+    }
+    .steps-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+    }
+    .step {
+      flex: 1;
+      padding: 16px 20px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 3px solid transparent;
+      color: #999;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .step.active {
+      color: var(--green);
+      border-bottom-color: var(--gold);
+    }
+    .step.done {
+      color: var(--green);
+      border-bottom-color: var(--green);
+    }
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #eee;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+    .step.active .step-num { background: var(--gold); color: #111; }
+    .step.done  .step-num  { background: var(--green); color: #fff; }
+
+    /* ── Search panel ── */
+    .search-panel {
+      max-width: 900px;
+      margin: 36px auto;
+      padding: 0 24px;
+    }
+    .search-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      padding: 32px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
+    }
+    .search-card h2 {
+      font-size: 18px;
+      color: var(--green);
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--gold);
+      display: inline-block;
+    }
+    .search-grid {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr 1fr;
+      gap: 14px;
+      align-items: end;
+      margin-bottom: 20px;
+    }
+    @media(max-width:700px){
+      .search-grid { grid-template-columns: 1fr; }
+      .swap-icon   { display: none; }
+    }
+    .swap-icon {
+      font-size: 22px;
+      color: var(--green);
+      cursor: pointer;
+      padding-bottom: 6px;
+      transition: transform 0.3s;
+      user-select: none;
+    }
+    .swap-icon:hover { transform: rotate(180deg); }
+
+    /* ── Results panel ── */
+    .results-panel {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 24px 50px;
+    }
+    .results-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .results-count {
+      font-size: 13px;
+      color: #666;
+      background: #f2f2f0;
+      border: 1px solid #ddd;
+      padding: 6px 14px;
+      border-radius: 2px;
+    }
+    .sort-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      font-size: 13px;
+      color: #666;
+    }
+    .sort-bar select {
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      padding: 6px 10px;
+      font-size: 13px;
+      outline: none;
+    }
+
+    /* Enhanced route card */
+    .route-card-v2 {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 2px;
+      margin-bottom: 14px;
+      overflow: hidden;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .route-card-v2:hover {
+      border-color: var(--green);
+      box-shadow: 0 2px 14px rgba(0,107,63,0.1);
+    }
+    .route-card-top {
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .route-operator {
+      background: var(--green);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+    .route-cities {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .route-city { font-size: 20px; font-weight: 700; color: #111; }
+    .route-arrow {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      flex: 1;
+    }
+    .route-line {
+      width: 100%;
+      height: 2px;
+      background: linear-gradient(to right, var(--green), var(--gold));
+      position: relative;
+    }
+    .route-line::after {
+      content: '▶';
+      position: absolute;
+      right: -6px;
+      top: -8px;
+      font-size: 10px;
+      color: var(--gold);
+    }
+    .route-duration {
+      font-size: 11px;
+      color: #888;
+      margin-top: 4px;
+    }
+    .route-times {
+      display: flex;
+      gap: 24px;
+    }
+    .time-block { text-align: center; }
+    .time-block .t { font-size: 18px; font-weight: 700; color: #111; }
+    .time-block .l { font-size: 11px; color: #888; margin-top: 2px; }
+    .route-price-block { text-align: right; }
+    .route-price-block .price-main {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--green);
+    }
+    .route-price-block .price-sub {
+      font-size: 11px;
+      color: #888;
+      margin-top: 2px;
+    }
+    .route-card-foot {
+      background: #f9f9f9;
+      border-top: 1px solid #eee;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .seat-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 13px;
+      color: #555;
+    }
+    .seat-badge {
+      background: #e8f5ee;
+      color: var(--green);
+      border: 1px solid #a8d5bc;
+      padding: 3px 10px;
+      border-radius: 2px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .seat-badge.low {
+      background: #fff8e1;
+      color: #b45309;
+      border-color: #fcd116;
+    }
+    .seat-badge.sold {
+      background: #fdedec;
+      color: #ce1126;
+      border-color: #f1948a;
+    }
+    .amenities {
+      display: flex;
+      gap: 10px;
+      font-size: 12px;
+      color: #777;
+    }
+    .amenity { display: flex; align-items: center; gap: 4px; }
+
+    /* ── Info tabs on empty state ── */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 28px;
+    }
+    .tip-card {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-top: 3px solid var(--gold);
+      border-radius: 2px;
+      padding: 20px;
+    }
+    .tip-card .tip-icon { font-size: 26px; margin-bottom: 10px; }
+    .tip-card h4 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #111; }
+    .tip-card p  { font-size: 12px; color: #777; line-height: 1.6; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <div class="coat-of-arms">🇬🇭</div>
+        <span class="site-name">GHANAPASS<span class="site-dot">.GOV</span></span>
+      </a>
+      <ul class="nav-menu">
+        <li><a href="index.html">HOME</a></li>
+        <li><a href="routes.html">ROUTES</a></li>
+        <li><a href="dashboard.html">MY TICKETS</a></li>
+      </ul>
+      <div class="nav-auth">
+        <a href="login.html" class="btn-login" id="authLink">LOG IN</a>
+        <a href="login.html" class="btn-signup">SIGN UP</a>
+      </div>
+    </div>
+  </nav>
+  <div style="height:4px;background:linear-gradient(to right,#006B3F,#FCD116,#CE1126)"></div>
+
+  <!-- Page banner -->
+  <div class="page-banner">
+    <div class="page-banner-inner">
+      <h1> Book a Ride</h1>
+      <p>Search available buses, compare operators, and secure your seat in minutes</p>
+    </div>
+  </div>
+
+  <!-- Step indicator -->
+  <div class="steps">
+    <div class="steps-inner">
+      <div class="step active" id="step1">
+        <div class="step-num">1</div>
+        <span>Search Routes</span>
+      </div>
+      <div class="step" id="step2">
+        <div class="step-num">2</div>
+        <span>Select Bus</span>
+      </div>
+      <div class="step" id="step3">
+        <div class="step-num">3</div>
+        <span>Passenger Details</span>
+      </div>
+      <div class="step" id="step4">
+        <div class="step-num">4</div>
+        <span>Pay &amp; Confirm</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Search form -->
+  <div class="search-panel">
+    <div class="search-card">
+      <h2>Search Available Buses</h2>
+
+      <div class="search-grid">
+        <div class="form-group">
+          <label>From</label>
+          <select id="from">
+            <option value="">Select departure city</option>
+            <option value="Accra">Accra</option>
+            <option value="Kumasi">Kumasi</option>
+            <option value="Tamale">Tamale</option>
+            <option value="Takoradi">Takoradi</option>
+            <option value="Cape Coast">Cape Coast</option>
+            <option value="Sunyani">Sunyani</option>
+            <option value="Ho">Ho</option>
+            <option value="Koforidua">Koforidua</option>
+          </select>
+        </div>
+
+        <div class="swap-icon" onclick="swapCities()" title="Swap cities">⇄</div>
+
+        <div class="form-group">
+          <label>To</label>
+          <select id="to">
+            <option value="">Select destination</option>
+            <option value="Accra">Accra</option>
+            <option value="Kumasi">Kumasi</option>
+            <option value="Tamale">Tamale</option>
+            <option value="Takoradi">Takoradi</option>
+            <option value="Cape Coast">Cape Coast</option>
+            <option value="Sunyani">Sunyani</option>
+            <option value="Ho">Ho</option>
+            <option value="Koforidua">Koforidua</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Travel Date</label>
+          <input type="date" id="date">
+        </div>
+      </div>
+
+      <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
+        <button class="btn-find" onclick="searchRoutes()" style="padding:12px 36px;font-size:14px">
+           SEARCH BUSES
+        </button>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#555;cursor:pointer">
+          <input type="checkbox" id="returnTrip" style="accent-color:var(--green)">
+          Return trip
+        </label>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13px;color:#555;cursor:pointer">
+          <input type="checkbox" id="studentDiscount" style="accent-color:var(--green)">
+          Student discount (10%)
+        </label>
+      </div>
+    </div>
+
+    <!-- Tips shown before first search -->
+    <div id="tipsSection">
+      <div class="tips-grid">
+        <div class="tip-card">
+          
+          <h4>Book Early</h4>
+          <p>Seats sell fast on popular routes like Accra–Kumasi. Book at least 24 hours in advance.</p>
+        </div>
+        <div class="tip-card">
+          
+          <h4>Pay with MoMo</h4>
+          <p>MTN Mobile Money, Vodafone Cash and AirtelTigo Money all accepted at checkout.</p>
+        </div>
+        <div class="tip-card">
+          
+          <h4>Digital E-Pass</h4>
+          <p>Your ticket is stored digitally — no printing needed. Show your Ticket ID at the terminal.</p>
+        </div>
+        <div class="tip-card">
+      
+          <h4>Free Cancellation</h4>
+          <p>Cancel up to 3 hours before departure for a full refund to your original payment method.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div id="resultsSection" style="display:none">
+    <div class="results-panel">
+      <div class="results-header">
+        <div>
+          <div class="section-title" id="resultsTitle" style="margin-bottom:4px">Available Buses</div>
+          <span class="results-count" id="resultsCount"></span>
+        </div>
+        <div class="sort-bar">
+          <span>Sort by:</span>
+          <select id="sortSelect" onchange="sortResults()">
+            <option value="price">Price (low to high)</option>
+            <option value="time">Departure time</option>
+            <option value="seats">Seats available</option>
+          </select>
+        </div>
+      </div>
+      <div id="routeList"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-links">
+        <a href="#">About</a>
+        <a href="#">Terms and Conditions</a>
+        <a href="#">Help</a>
+        <a href="#">Contact</a>
+      </div>
+      <div class="footer-brand">
+        <span>© 2026 - Government of Ghana</span>
+        <div class="footer-logo">
+          <span class="footer-flag">🇬🇭</span>
+          <span class="footer-site-name">GHANAPASS<span>.GOV</span></span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="chat-fab" id="chatBtn" onclick="toggleChat()">💬</button>
+  <div class="chat-window" id="chatWindow" style="display:none">
+    <iframe src="http://localhost:3000" style="width:100%;height:100%;border:none"></iframe>
+  </div>
+
+  <script>
+    function toggleChat() {
+      const w = document.getElementById('chatWindow');
+      const b = document.getElementById('chatBtn');
+      const isOpen = w.style.display === 'block';
+      w.style.display = isOpen ? 'none' : 'block';
+      b.textContent   = isOpen ? '💬' : '✕';
+    }
+
+    function swapCities() {
+      const f = document.getElementById('from');
+      const t = document.getElementById('to');
+      const tmp = f.value; f.value = t.value; t.value = tmp;
+    }
+
+    // Set today as minimum date
+    document.addEventListener('DOMContentLoaded', () => {
+      const d = document.getElementById('date');
+      const today = new Date().toISOString().split('T')[0];
+      d.min = today; d.value = today;
+    });
+
+    // Store results for sorting
+    let allResults = [];
+
+    function sortResults() {
+      const sort = document.getElementById('sortSelect').value;
+      const sorted = [...allResults];
+      if (sort === 'price')  sorted.sort((a,b) => a.price - b.price);
+      if (sort === 'time')   sorted.sort((a,b) => a.departureTime.localeCompare(b.departureTime));
+      if (sort === 'seats')  sorted.sort((a,b) => b.seatsAvailable - a.seatsAvailable);
+      renderResults(sorted);
+    }
+
+    function renderResults(results) {
+      const list = document.getElementById('routeList');
+      const useDiscount = document.getElementById('studentDiscount').checked;
+      list.innerHTML = '';
+
+      results.forEach(r => {
+        const noSeats = r.seatsAvailable <= 0;
+        const lowSeats = r.seatsAvailable > 0 && r.seatsAvailable <= 5;
+        const price = useDiscount ? Math.round(r.price * 0.9) : r.price;
+        const durationHrs = calcDuration(r.departureTime, r.arrivalTime);
+
+        const seatBadgeClass = noSeats ? 'sold' : lowSeats ? 'low' : '';
+        const seatText = noSeats
+          ? 'Sold Out'
+          : lowSeats
+            ? `Only ${r.seatsAvailable} left!`
+            : `${r.seatsAvailable} seats available`;
+
+        list.innerHTML += `
+          <div class="route-card-v2">
+            <div class="route-card-top">
+              <span class="route-operator">${r.busCompany}</span>
+
+              <div class="route-times">
+                <div class="time-block">
+                  <div class="t">${r.departureTime}</div>
+                  <div class="l">${r.from}</div>
+                </div>
+              </div>
+
+              <div class="route-arrow">
+                <div class="route-line"></div>
+                <div class="route-duration">${durationHrs}</div>
+              </div>
+
+              <div class="route-times">
+                <div class="time-block">
+                  <div class="t">${r.arrivalTime}</div>
+                  <div class="l">${r.to}</div>
+                </div>
+              </div>
+
+              <div class="route-price-block">
+                <div class="price-main">GH₵ ${price}</div>
+                <div class="price-sub">per seat${useDiscount ? ' (10% off)' : ''}</div>
+              </div>
+
+              <button
+                class="btn-book"
+                onclick="selectBus('${r.id}','${r.date}')"
+                ${noSeats ? 'disabled style="background:#bbb;cursor:not-allowed"' : ''}
+              >
+                ${noSeats ? 'Sold Out' : 'SELECT'}
+              </button>
+            </div>
+
+            <div class="route-card-foot">
+              <div class="seat-info">
+                <span class="seat-badge ${seatBadgeClass}">${seatText}</span>
+                <span>🗓 Travel date: ${r.date}</span>
+              </div>
+            
+            
+            </div>
+          </div>`;
+      });
+    }
+
+    function calcDuration(dep, arr) {
+      try {
+        const toMin = t => {
+          const [time, period] = t.split(' ');
+          let [h, m] = time.split(':').map(Number);
+          if (period === 'PM' && h !== 12) h += 12;
+          if (period === 'AM' && h === 12) h = 0;
+          return h * 60 + m;
+        };
+        const diff = ((toMin(arr) - toMin(dep)) + 1440) % 1440;
+        const h = Math.floor(diff / 60);
+        const m = diff % 60;
+        return `${h}h ${m > 0 ? m + 'm' : ''}`;
+      } catch { return '—'; }
+    }
+
+    function selectBus(routeId, date) {
+      sessionStorage.setItem('routeId', routeId);
+      sessionStorage.setItem('date', date);
+      document.getElementById('step1').classList.remove('active');
+      document.getElementById('step1').classList.add('done');
+      document.getElementById('step2').classList.add('done');
+      document.getElementById('step3').classList.add('active');
+      window.location.href = 'booking.html';
+    }
+  </script>
+
+  <script type="module" src="search.js"></script>
+</body>
+</html>
