@@ -169,7 +169,7 @@ a { text-decoration: none; color: inherit; }
 }
 .hero-tab:hover { color: var(--white); }
 
-/* Hero search bar */
+
 .hero-search {
   display: flex;
   align-items: stretch;
@@ -350,7 +350,7 @@ a { text-decoration: none; color: inherit; }
 }
 .btn-find:hover { background: var(--green-dark); }
 
-/* form controls */
+
 .form-group {
   display: flex;
   flex-direction: column;
@@ -381,7 +381,7 @@ a { text-decoration: none; color: inherit; }
   border-color: var(--green);
 }
 
-/*  Results*/
+
 .results-inner {
   max-width: 1200px;
   margin: 0 auto;
@@ -429,6 +429,7 @@ a { text-decoration: none; color: inherit; }
 .btn-book:hover { background: var(--green-dark); }
 
 
+.no-results {
   text-align: center;
   padding: 50px;
   background: var(--gray-bg);
@@ -471,7 +472,7 @@ a { text-decoration: none; color: inherit; }
   .cat-large { min-height: 200px; }
 }
 
-/* Large featured image card */
+
 .cat-large {
   position: relative;
   background-size: cover;
@@ -538,7 +539,7 @@ a { text-decoration: none; color: inherit; }
 .auth-switch { text-align: center; font-size: 13px; color: var(--gray-text); margin-top: 22px; }
 .auth-switch a { color: var(--green); cursor: pointer; font-weight: 600; text-decoration: underline; }
 
-/*  Page container (booking, dashboard)  */
+
 .page-container {
   max-width: 800px;
   margin: 42px auto;
@@ -554,7 +555,7 @@ a { text-decoration: none; color: inherit; }
   display: inline-block;
 }
 
-/*Summary + form cards  */
+
 .summary-card {
   background: var(--green-light);
   border: 1px solid #A8D5BC;
@@ -605,7 +606,7 @@ a { text-decoration: none; color: inherit; }
 .btn-primary:hover    { background: var(--green-dark); }
 .btn-primary:disabled { background: #AAA; cursor: not-allowed; }
 
-/* Ticket cards (dashboard)  */
+
 .ticket-card {
   background: var(--white);
   border: 1px solid var(--gray-border);
@@ -661,7 +662,7 @@ a { text-decoration: none; color: inherit; }
 }
 .ticket-amount { font-size: 20px; font-weight: 700; color: var(--green); }
 
-/*  Empty state  */
+
 .empty-state { text-align: center; padding: 80px 20px; color: var(--gray-text); }
 .empty-state .empty-icon { font-size: 56px; margin-bottom: 18px; }
 .empty-state p     { font-size: 16px; margin-bottom: 6px; }
@@ -679,11 +680,10 @@ a { text-decoration: none; color: inherit; }
 }
 .empty-state a:hover { background: var(--green-dark); }
 
-/*  Feedback messages  */
+
 .err-msg  { color: var(--red);   font-size: 13px; margin-top: 10px; text-align: center; }
 .ok-msg   { color: var(--green); font-size: 13px; margin-top: 10px; text-align: center; }
 .info-msg { color: var(--gray-text); font-size: 13px; margin-top: 8px; text-align: center; }
-
 
 .site-footer {
   background: #111111;
