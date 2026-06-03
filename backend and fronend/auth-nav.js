@@ -1,8 +1,4 @@
-// ================================================================
-// auth-nav.js — Shared Navbar Auth State
-// Include this on EVERY page that has a navbar.
-// It updates the LOG IN / SIGN UP buttons based on login state.
-// ================================================================
+
 
 import { auth } from './firebase.js';
 import { onAuthStateChanged, signOut }

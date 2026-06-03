@@ -1,15 +1,4 @@
-// ================================================================
-// auth.js — Login, Signup & Password Reset (Firebase Auth)
-//
-// HOW IT WORKS:
-//  • Signup:  createUserWithEmailAndPassword → saves name, phone,
-//             email to Firestore 'users' collection
-//  • Login:   signInWithEmailAndPassword → redirects to dashboard
-//  • Reset:   sendPasswordResetEmail → user gets a reset link
-//
-// Credentials are stored in Firebase — passengers can sign in
-// from any device with their email and password.
-// ================================================================
+
 
 import { auth, db } from './firebase.js';
 import {
@@ -23,7 +12,7 @@ import { doc, setDoc, serverTimestamp }
   from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
 
 
-// ── If already logged in, redirect away from login page ───────
+// If already logged in, redirect away from login page 
 onAuthStateChanged(auth, (user) => {
   if (user) {
     const pending = sessionStorage.getItem('pendingRouteId');
@@ -40,7 +29,7 @@ onAuthStateChanged(auth, (user) => {
 });
 
 
-// ── Tab switching ─────────────────────────────────────────────
+// Tab switching
 window.showTab = function (tab) {
   const isLogin = tab === 'login';
   document.getElementById('loginForm').style.display  = isLogin ? 'block' : 'none';
@@ -51,14 +40,13 @@ window.showTab = function (tab) {
 };
 
 
-// ── Forgot password toggle ────────────────────────────────────
+//  Forgot password toggle
 window.showForgot = function () {
   const panel = document.getElementById('forgotPanel');
   panel.style.display = panel.style.display === 'none' ? 'block' : 'none';
 };
 
 
-// ── Helpers ───────────────────────────────────────────────────
 function showAlert(id, msg) {
   const el = document.getElementById(id);
   el.textContent = msg;
@@ -81,7 +69,7 @@ function setLoading(btn, spinner, text, loading, label) {
 }
 
 
-// ── Password strength checker ─────────────────────────────────
+// Password strength checker
 window.checkStrength = function (pass) {
   const bar   = document.getElementById('strengthBar');
   const fill  = document.getElementById('strengthFill');
@@ -119,7 +107,6 @@ window.checkStrength = function (pass) {
 };
 
 
-// ── doLogin ───────────────────────────────────────────────────
 // Signs in with email + password (Firebase Auth).
 // On success, redirects to dashboard or pending booking page.
 window.doLogin = async function () {
@@ -162,7 +149,6 @@ window.doLogin = async function () {
 };
 
 
-// ── doSignup ──────────────────────────────────────────────────
 // Creates a new Firebase Auth user.
 // Saves full name, phone, email to Firestore 'users' collection.
 // Redirects to home page on success.
@@ -178,7 +164,6 @@ window.doSignup = async function () {
   const pass2  = document.getElementById('sPass2').value;
   const tcOk   = document.getElementById('tcCheck').checked;
 
-  // ── Validation ─────────────────────────────────────────────
   if (!first || !last) {
     showAlert('signupErr', 'Please enter your first and last name.');
     document.getElementById('sFirst').focus();
@@ -242,7 +227,7 @@ window.doSignup = async function () {
 
     // Success
     showAlert('signupOk',
-      `✅ Account created! Welcome, ${first}! Redirecting you to the home page...`);
+      `Account created! Welcome, ${first}! Redirecting you to the home page...`);
 
     setLoading('signupBtn', 'signupSpinner', 'signupBtnText', false, 'CREATE MY ACCOUNT');
     document.getElementById('signupBtn').disabled = true;
@@ -269,7 +254,6 @@ window.doSignup = async function () {
 };
 
 
-// ── sendReset ─────────────────────────────────────────────────
 // Sends a password reset email via Firebase Auth.
 window.sendReset = async function () {
   hideAlert('resetErr');
@@ -285,7 +269,7 @@ window.sendReset = async function () {
   try {
     await sendPasswordResetEmail(auth, email);
     showAlert('resetOk',
-      '✅ Reset link sent! Check your email inbox (and spam folder).');
+      ' Reset link sent! Check your email inbox (and spam folder).');
   } catch (err) {
     const msgs = {
       'auth/user-not-found':  'No account found with this email address.',

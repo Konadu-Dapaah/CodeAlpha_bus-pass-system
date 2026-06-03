@@ -1,7 +1,4 @@
-<!-- ================================================================
-     GhanaPass — book-a-ride.html
-     Full booking flow: Search → Select → Book
-     ================================================================ -->
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,7 +7,7 @@
   <title>Book a Ride — GhanaPass</title>
   <link rel="stylesheet" href="style.css">
   <style>
-    /* ── Page-specific styles ── */
+    /* Page-specific styles */
     .page-banner {
       background: var(--green);
       padding: 32px 24px;
@@ -30,7 +27,7 @@
       font-size: 14px;
     }
 
-    /* ── Step indicator ── */
+    /*  Step indicator  */
     .steps {
       background: #fff;
       border-bottom: 1px solid #ddd;
@@ -75,7 +72,7 @@
     .step.active .step-num { background: var(--gold); color: #111; }
     .step.done  .step-num  { background: var(--green); color: #fff; }
 
-    /* ── Search panel ── */
+    /*  Search panel  */
     .search-panel {
       max-width: 900px;
       margin: 36px auto;
@@ -118,7 +115,7 @@
     }
     .swap-icon:hover { transform: rotate(180deg); }
 
-    /* ── Results panel ── */
+    /* Results panel  */
     .results-panel {
       max-width: 900px;
       margin: 0 auto;
@@ -279,7 +276,7 @@
     }
     .amenity { display: flex; align-items: center; gap: 4px; }
 
-    /* ── Info tabs on empty state ── */
+    /*  Info tabs on empty state  */
     .tips-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
@@ -300,7 +297,7 @@
 </head>
 <body>
 
-  <!-- Navbar -->
+  <!-- Navbar-->
   <nav class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">

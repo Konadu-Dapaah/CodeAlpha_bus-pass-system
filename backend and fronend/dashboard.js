@@ -1,8 +1,3 @@
-// ================================================================
-// TASK 3: Cloud-Based Bus Pass System
-// dashboard.js — Safe Array Ticket Logic
-// ================================================================
-
 import { db, auth } from './firebase.js';
 import { collection, query, where, getDocs }
   from "https://www.gstatic.com/firebasejs/10.7.0/firebase-firestore.js";
@@ -10,7 +5,7 @@ import { onAuthStateChanged, signOut }
   from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
 
 
-// ── Auth guard + load tickets ─────────────────────────────────
+// Auth guard + load tickets 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.location.href = 'login.html';
@@ -30,7 +25,7 @@ onAuthStateChanged(auth, async (user) => {
 });
 
 
-// ── loadTickets ───────────────────────────────────────────────
+// loadTickets 
 async function loadTickets(userId) {
   const listEl = document.getElementById('ticketsList');
 
@@ -112,7 +107,7 @@ async function loadTickets(userId) {
 }
 
 
-// ── logout ────────────────────────────────────────────────────
+//  logout 
 window.logout = async function () {
   try {
     await signOut(auth);

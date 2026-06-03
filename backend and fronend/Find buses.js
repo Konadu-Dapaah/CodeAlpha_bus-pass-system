@@ -1,6 +1,4 @@
-// ================================================================
-// find-buses.js — Find Buses Logic
-// ================================================================
+
 
 import { db, auth } from './firebase.js';
 import {
@@ -17,10 +15,10 @@ let selectedBus  = null;
 let selectedDate = '';
 let payMethod    = 'momo';
 
-// ── Auth ──────────────────────────────────────────────────────
+//  Auth 
 onAuthStateChanged(auth, u => { currentUser = u; });
 
-// ── On load: read URL params and auto-search ──────────────────
+// On load: read URL params and auto-search 
 document.addEventListener('DOMContentLoaded', () => {
   const p    = new URLSearchParams(window.location.search);
   const from = p.get('from'), to = p.get('to'), date = p.get('date');
@@ -42,13 +40,13 @@ document.addEventListener('DOMContentLoaded', () => {
   if (from && to) doSearch();
 });
 
-// ── Swap ──────────────────────────────────────────────────────
+//  Swap 
 window.swap = () => {
   const f = document.getElementById('from'), t = document.getElementById('to');
   const tmp = f.value; f.value = t.value; t.value = tmp;
 };
 
-// ── doSearch ──────────────────────────────────────────────────
+// doSearch 
 window.doSearch = async function () {
   const from = document.getElementById('from').value;
   const to   = document.getElementById('to').value;
@@ -91,7 +89,7 @@ window.doSearch = async function () {
   }
 };
 
-// ── renderBuses ───────────────────────────────────────────────
+//  renderBuses 
 function renderBuses(buses) {
   const list = document.getElementById('busList');
   const disc = document.getElementById('disc').checked;
@@ -133,9 +131,9 @@ function renderBuses(buses) {
       <div class="bus-foot">
         <div style="display:flex;align-items:center;gap:10px">
           <span class="sp ${sClass}">${sText}</span>
-          <span style="font-size:12px;color:#888">📅 ${b.date}</span>
+          <span style="font-size:12px;color:#888"> ${b.date}</span>
         </div>
-        <div class="am"><span>❄️ A/C</span><span>🎒 Luggage</span><span>💳 Pay on Arrival OK</span></div>
+        <div class="am"><span>❄️ A/C</span><span> Luggage</span><span> Pay on Arrival OK</span></div>
       </div>`;
     list.appendChild(card);
   });
@@ -164,10 +162,10 @@ window.openModal = async function (busId) {
   selectedBus = { id: snap.id, date: selectedDate, ...snap.data() };
 
   document.getElementById('mRoute').innerHTML = `
-    <h3>🚌 ${selectedBus.from} → ${selectedBus.to}</h3>
-    <p>📅 <strong>Date:</strong> ${selectedDate}</p>
-    <p>🕐 <strong>Departs:</strong> ${selectedBus.departureTime} · <strong>Arrives:</strong> ${selectedBus.arrivalTime}</p>
-    <p>🏢 <strong>Operator:</strong> ${selectedBus.busCompany}</p>
+    <h3> ${selectedBus.from} → ${selectedBus.to}</h3>
+    <p> <strong>Date:</strong> ${selectedDate}</p>
+    <p> <strong>Departs:</strong> ${selectedBus.departureTime} · <strong>Arrives:</strong> ${selectedBus.arrivalTime}</p>
+    <p> <strong>Operator:</strong> ${selectedBus.busCompany}</p>
     <p style="font-size:15px;font-weight:700;color:var(--green);margin-top:8px">GH₵ ${selectedBus.price} per seat</p>`;
 
   if (currentUser.displayName) document.getElementById('mName').value  = currentUser.displayName;
@@ -186,7 +184,7 @@ window.openModal = async function (busId) {
   document.getElementById('overlay').classList.add('show');
 };
 
-// ── Payment selection ─────────────────────────────────────────
+//  Payment selection 
 window.setPay = function (method) {
   payMethod = method;
   document.querySelectorAll('.pay-opt').forEach(el => el.classList.remove('active'));
@@ -204,7 +202,7 @@ window.setPay = function (method) {
   document.getElementById('confirmBtn').textContent = btns[method] || 'CONFIRM BOOKING';
 };
 
-// ── Update total ──────────────────────────────────────────────
+//  Update total 
 window.updateTotal = function () {
   if (!selectedBus) return;
   const seats = parseInt(document.getElementById('mSeats').value);
@@ -213,13 +211,13 @@ window.updateTotal = function () {
   document.getElementById('mTotal').textContent = `GH₵ ${price * seats}`;
 };
 
-// ── Close modal ───────────────────────────────────────────────
+//  Close modal 
 window.closeModal = function (e) {
   if (!e || e.target === document.getElementById('overlay'))
     document.getElementById('overlay').classList.remove('show');
 };
 
-// ── Confirm booking ───────────────────────────────────────────
+//  Confirm booking 
 window.confirmBooking = async function () {
   const name  = document.getElementById('mName').value.trim();
   const phone = document.getElementById('mPhone').value.trim();
@@ -279,9 +277,9 @@ window.confirmBooking = async function () {
       `${name} · ${seats} seat${seats>1?'s':''} · ${selectedBus.from} → ${selectedBus.to} · ${selectedDate}`;
 
     const msgs = {
-      momo:    '✅ Mobile Money payment confirmed. Your e-ticket is in your dashboard.',
-      card:    '✅ Card payment confirmed. Your e-ticket is in your dashboard.',
-      arrival: `🏛️ Seat reserved. Pay GH₵ ${total} cash at the terminal before boarding. Reservation held for 2 hours.`
+      momo:    ' Mobile Money payment confirmed. Your e-ticket is in your dashboard.',
+      card:    ' Card payment confirmed. Your e-ticket is in your dashboard.',
+      arrival: ` Seat reserved. Pay GH₵ ${total} cash at the terminal before boarding. Reservation held for 2 hours.`
     };
     document.getElementById('sPayMsg').textContent = msgs[payMethod];
     document.getElementById('bookingView').style.display = 'none';

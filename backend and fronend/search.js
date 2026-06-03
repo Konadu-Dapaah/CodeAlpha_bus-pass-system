@@ -1,7 +1,4 @@
-// ================================================================
-// TASK 3: Cloud-Based Bus Pass System
-// search.js — Resilient Route Search Logic
-// ================================================================
+
 
 import { db, auth } from './firebase.js';
 import { collection, getDocs, query }
@@ -10,7 +7,7 @@ import { onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
 
 
-// ── Helper: Normalize search text strings ───────────────────
+// ── Helper: Normalize search text strings
 // Converts inputs like "Accra (Circle)" or "   KUMASI  " into simple matching tokens.
 function normalizeCityToken(str) {
   if (!str) return '';
@@ -23,7 +20,7 @@ function normalizeCityToken(str) {
 }
 
 
-// ── Update navbar based on login state ───────────────────────
+//  Update navbar based on login state
 onAuthStateChanged(auth, (user) => {
   const authLink = document.getElementById('authLink');
   if (!authLink) return;
@@ -41,7 +38,7 @@ onAuthStateChanged(auth, (user) => {
 });
 
 
-// ── Set minimum date constraint to today ─────────────────────
+//  Set minimum date constraint to today 
 document.addEventListener('DOMContentLoaded', () => {
   const dateInput = document.getElementById('date');
   if (dateInput) {
@@ -52,7 +49,7 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
-// ── searchRoutes ──────────────────────────────────────────────
+//  searchRoutes 
 window.searchRoutes = async function () {
   const rawFrom = document.getElementById('from').value;
   const rawTo   = document.getElementById('to').value;
@@ -156,8 +153,8 @@ function renderNoResults(container) {
     </div>`;
 }
 
-// ── bookRoute ─────────────────────────────────────────────────
-window.bookRoute = function (routeId, date) {
+//  bookRoute window.bookRoute = function (routeId, date)
+ {
   if (!auth.currentUser) {
     sessionStorage.setItem('pendingRouteId', routeId);
     sessionStorage.setItem('pendingDate',    date);

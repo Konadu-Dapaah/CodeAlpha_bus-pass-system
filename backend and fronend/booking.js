@@ -1,7 +1,4 @@
-// ================================================================
-// TASK 3: Cloud-Based Bus Pass System
-// booking.js — Thread-Safe Booking Logic
-// ================================================================
+
 
 import { db, auth } from './firebase.js';
 import {
@@ -11,12 +8,12 @@ import { onAuthStateChanged }
   from "https://www.gstatic.com/firebasejs/10.7.0/firebase-auth.js";
 
 
-let selectedRoute = null;  // holds route data loaded from Firestore
-let currentUser   = null;  // holds the logged-in Firebase user
+let selectedRoute = null;  
+let currentUser   = null;  
 
 
-// ── generateTicketId ─────────────────────────────────────────
-// Unique Ticket generator pattern: GP-[BASE36_TIMESTAMP]-[RANDOM]
+//  generateTicketId 
+// Unique Ticket generator pattern
 function generateTicketId() {
   const ts   = Date.now().toString(36).toUpperCase();
   const rand = Math.random().toString(36).substr(2, 4).toUpperCase();
@@ -24,7 +21,7 @@ function generateTicketId() {
 }
 
 
-// ── updateTotal ──────────────────────────────────────────────
+//  updateTotal 
 window.updateTotal = function () {
   if (!selectedRoute) return;
   const seats = parseInt(document.getElementById('numSeats').value) || 1;
@@ -33,7 +30,7 @@ window.updateTotal = function () {
 };
 
 
-// ── Page load tracking execution pipeline ────────────────────
+//  Page load tracking execution pipeline 
 onAuthStateChanged(auth, async (user) => {
   if (!user) {
     window.location.href = 'login.html';
@@ -62,7 +59,7 @@ onAuthStateChanged(auth, async (user) => {
 
     selectedRoute = { id: routeSnap.id, ...routeSnap.data() };
 
-    // ── Render structural route view layout context ───────────
+    //  Render structural route view layout context 
     document.getElementById('routeSummary').innerHTML = `
       <h3> ${selectedRoute.from} &rarr; ${selectedRoute.to}</h3>
       <p> <strong>Travel Date:</strong> ${travelDate}</p>
@@ -96,7 +93,7 @@ async function fetchRouteData(ref) {
 }
 
 
-// ── confirmBooking ───────────────────────────────────────────
+// confirmBooking 
 // Uses a clean Firestore Transaction to prevent race-condition overbookings.
 window.confirmBooking = async function () {
   const name   = document.getElementById('pName').value.trim();
@@ -172,7 +169,7 @@ window.confirmBooking = async function () {
     sessionStorage.removeItem('date');
 
     alert(
-      `🎉 Booking Confirmed Successfully!\n\n` +
+      `Booking Confirmed Successfully!\n\n` +
       `Ticket ID: ${ticketId}\n` +
       `Route: ${selectedRoute.from} → ${selectedRoute.to}\n` +
       `Seats: ${seats}\n` +

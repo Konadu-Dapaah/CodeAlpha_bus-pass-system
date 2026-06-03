@@ -126,7 +126,7 @@
       background: #004D2C;
     }
 
-    /* ── Hero Section ───────────────────────────────────────── */
+    /*  Hero Section  */
     .hero {
       position: relative;
       min-height: 420px;
@@ -168,7 +168,7 @@
       }
     }
 
-    /* ── Hero Tabs ──────────────────────────────────────────── */
+   
     .hero-tabs {
       display: flex;
       justify-content: center;
@@ -194,7 +194,7 @@
       border-bottom-color: var(--gold);
     }
 
-    /* ── Hero Search Bar ────────────────────────────────────── */
+   
     .hero-search {
       display: flex;
       background: #ffffff;
@@ -249,7 +249,7 @@
       background: var(--goldd);
     }
 
-    /* ── Featured Services ──────────────────────────────────── */
+    
     .featured-section {
       background: #F2F2F0;
       padding: 36px 20px;
@@ -332,7 +332,7 @@
       line-height: 1.4;
     }
 
-    /* ── Quick Book Section ─────────────────────────────────── */
+    
     .quick-book {
       padding: 48px 20px;
       background: #ffffff;
@@ -389,7 +389,7 @@
       transform: rotate(180deg);
     }
 
-    /* ── Service Categories ─────────────────────────────────── */
+    
     .categories {
       border-top: 1px solid #ddd;
     }
@@ -489,9 +489,7 @@
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════════════════════
-       NAVBAR
-       ═══════════════════════════════════════════════════════ -->
+  <!-- NAVBAR -->
   <nav class="navbar">
     <div class="nav-inner">
 
@@ -532,9 +530,7 @@
   <div class="stripe"></div>
 
 
-  <!-- ═══════════════════════════════════════════════════════
-       HERO SECTION — Ghana flag as background image
-       ═══════════════════════════════════════════════════════ -->
+  <!--HERO SECTION — Ghana flag as background image -->
   <section class="hero" style="background-image: url('gh.jpg');">
 
     <!-- Dark overlay so text is readable over the image -->
@@ -557,9 +553,7 @@
   </section>
 
 
-  <!-- ═══════════════════════════════════════════════════════
-       FEATURED SERVICES
-       ═══════════════════════════════════════════════════════ -->
+  <!--FEATURED SERVICES-->
   <section class="featured-section">
     <div class="featured-inner">
 
@@ -591,10 +585,8 @@
   </section>
 
 
-  <!-- ═══════════════════════════════════════════════════════
-       QUICK BOOK — Search form on the home page.
-       Clicking Search passes values to find-buses.html.
-       ═══════════════════════════════════════════════════════ -->
+  <!--QUICK BOOK — Search form on the home page.
+       Clicking Search passes values to find-buses.html.-->
   <section class="quick-book" id="bookSection">
     <div class="quick-book-inner">
 
@@ -665,9 +657,7 @@
   </section>
 
 
-  <!-- ═══════════════════════════════════════════════════════
-       SERVICE CATEGORIES — six cards, each linking to a page
-       ═══════════════════════════════════════════════════════ -->
+  <!--SERVICE CATEGORIES — six cards, each linking to a page-->
   <section class="categories">
     <div class="categories-inner">
 
@@ -719,9 +709,7 @@
   </section>
 
 
-  <!-- ═══════════════════════════════════════════════════════
-       FOOTER
-       ═══════════════════════════════════════════════════════ -->
+  <!--FOOTER-->
   <footer class="footer">
     <div class="footer-inner">
 
@@ -788,9 +776,7 @@
   </footer>
 
 
-  <!-- ═══════════════════════════════════════════════════════
-       FLOATING CHATBOT BUTTON
-       ═══════════════════════════════════════════════════════ -->
+  <!--FLOATING CHATBOT BUTTON -->
   <button class="chat-fab" onclick="toggleChat()" title="Chat with AI assistant">
     💬
   </button>
@@ -806,16 +792,10 @@
   </div>
 
 
-  <!-- ═══════════════════════════════════════════════════════
-       JAVASCRIPT
-       ═══════════════════════════════════════════════════════ -->
+  <!--JAVASCRIPT-->
   <script>
 
-    // ─────────────────────────────────────────────────────────
-    // Update the navbar based on whether the user is logged in.
-    // If logged in: show their first name and a LOG OUT button.
-    // If logged out: show LOG IN and SIGN UP buttons.
-    // ─────────────────────────────────────────────────────────
+ 
     (function () {
       var session   = JSON.parse(localStorage.getItem('gp_session') || 'null');
       var loginBtn  = document.getElementById('navLogin');
@@ -837,10 +817,7 @@
     })();
 
 
-    // ─────────────────────────────────────────────────────────
-    // Set today's date as the minimum selectable travel date.
-    // Runs after the page fully loads.
-    // ─────────────────────────────────────────────────────────
+   
     document.addEventListener('DOMContentLoaded', function () {
       var dateInput = document.getElementById('qDate');
       var today     = new Date().toISOString().split('T')[0];
@@ -849,9 +826,7 @@
     });
 
 
-    // ─────────────────────────────────────────────────────────
-    // switchTab — highlights the clicked INDIVIDUAL / BUSINESS tab
-    // ─────────────────────────────────────────────────────────
+   
     function switchTab(clickedBtn) {
       var allTabs = document.querySelectorAll('.hero-tab');
       allTabs.forEach(function (tab) {
@@ -861,9 +836,7 @@
     }
 
 
-    // ─────────────────────────────────────────────────────────
-    // swapCities — swaps the From and To dropdown values
-    // ─────────────────────────────────────────────────────────
+    
     function swapCities() {
       var fromSelect = document.getElementById('qFrom');
       var toSelect   = document.getElementById('qTo');
@@ -873,12 +846,7 @@
     }
 
 
-    // ─────────────────────────────────────────────────────────
-    // goSearch — validates the quick-book form then navigates
-    // to find-buses.html with the selected values in the URL.
-    // find-buses.html reads these URL parameters and runs the
-    // search automatically when the page loads.
-    // ─────────────────────────────────────────────────────────
+   
     function goSearch() {
       var from = document.getElementById('qFrom').value;
       var to   = document.getElementById('qTo').value;
@@ -904,9 +872,6 @@
     }
 
 
-    // ─────────────────────────────────────────────────────────
-    // toggleChat — opens or closes the chatbot window
-    // ─────────────────────────────────────────────────────────
     function toggleChat() {
       var chatWindow = document.getElementById('chatWindow');
       var chatBtn    = document.querySelector('.chat-fab');

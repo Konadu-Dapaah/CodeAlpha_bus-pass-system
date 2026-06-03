@@ -62,7 +62,7 @@
 
     <!-- ═══════ LOGIN ═══════ -->
     <div class="auth-body" id="loginPane">
-      <div class="alert alert-info show">ℹ️ &nbsp;Enter the email and password you used when signing up.</div>
+      <div class="alert alert-info show">ℹ &nbsp;Enter the email and password you used when signing up.</div>
       <div class="alert alert-err"  id="lErr"></div>
 
       <div class="field">
@@ -169,7 +169,7 @@
 </footer>
 
 <script>
-// ── Helpers ──────────────────────────────────────────────────
+// Helpers 
 function showAlert(id, msg, type='err') {
   const el = document.getElementById(id);
   el.textContent = msg;
@@ -186,7 +186,7 @@ function setBtn(bId, sId, tId, loading, label) {
   document.getElementById(tId).textContent = loading ? 'Please wait…' : label;
 }
 
-// ── Tabs ──────────────────────────────────────────────────────
+//  Tabs 
 window.showTab = function(tab) {
   const isLogin = tab === 'login';
   document.getElementById('loginPane').style.display  = isLogin ? 'block' : 'none';
@@ -196,13 +196,13 @@ window.showTab = function(tab) {
   ['lErr','sErr','sOk'].forEach(hideAlert);
 };
 
-// ── Forgot password toggle ────────────────────────────────────
+//  Forgot password toggle 
 window.toggleForgot = function() {
   const p = document.getElementById('forgotPanel');
   p.style.display = p.style.display === 'none' ? 'block' : 'none';
 };
 
-// ── Password strength ─────────────────────────────────────────
+// Password strength 
 window.checkStr = function(v) {
   const fill = document.getElementById('strFill');
   const lbl  = document.getElementById('strLbl');
@@ -219,15 +219,14 @@ window.checkStr = function(v) {
   lbl.textContent = l.t; lbl.style.color = l.bg;
 };
 
-// ── LOGIN ─────────────────────────────────────────────────────
-// Uses localStorage to store and verify credentials
+
 window.doLogin = function() {
   hideAlert('lErr');
   const email = document.getElementById('lEmail').value.trim().toLowerCase();
   const pass  = document.getElementById('lPass').value;
 
-  if (!email) { showAlert('lErr', '⚠️ Please enter your email address.'); return; }
-  if (!pass)  { showAlert('lErr', '⚠️ Please enter your password.');       return; }
+  if (!email) { showAlert('lErr', ' Please enter your email address.'); return; }
+  if (!pass)  { showAlert('lErr', ' Please enter your password.');       return; }
 
   setBtn('lBtn','lSpin','lBtnTxt', true, 'LOG IN TO MY ACCOUNT');
 
@@ -238,12 +237,12 @@ window.doLogin = function() {
 
     if (!user) {
       setBtn('lBtn','lSpin','lBtnTxt', false, 'LOG IN TO MY ACCOUNT');
-      showAlert('lErr', '⚠️ No account found with this email. Please sign up.');
+      showAlert('lErr', ' No account found with this email. Please sign up.');
       return;
     }
     if (user.password !== pass) {
       setBtn('lBtn','lSpin','lBtnTxt', false, 'LOG IN TO MY ACCOUNT');
-      showAlert('lErr', '⚠️ Incorrect password. Please try again.');
+      showAlert('lErr', ' Incorrect password. Please try again.');
       return;
     }
 
@@ -263,7 +262,7 @@ window.doLogin = function() {
   }, 800);
 };
 
-// ── SIGNUP ────────────────────────────────────────────────────
+//  SIGNUP 
 // Saves credentials to localStorage so login works immediately
 window.doSignup = function() {
   hideAlert('sErr'); hideAlert('sOk');
@@ -277,12 +276,12 @@ window.doSignup = function() {
   const tc    = document.getElementById('sTc').checked;
 
   // Validation
-  if (!first || !last) { showAlert('sErr','⚠️ Please enter your first and last name.'); return; }
-  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAlert('sErr','⚠️ Please enter a valid email address.'); return; }
-  if (!phone)          { showAlert('sErr','⚠️ Please enter your phone number.'); return; }
-  if (!pass || pass.length < 6) { showAlert('sErr','⚠️ Password must be at least 6 characters long.'); return; }
-  if (pass !== pass2)  { showAlert('sErr','⚠️ Passwords do not match. Please re-enter.'); return; }
-  if (!tc)             { showAlert('sErr','⚠️ Please agree to the Terms and Conditions to continue.'); return; }
+  if (!first || !last) { showAlert('sErr',' Please enter your first and last name.'); return; }
+  if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showAlert('sErr',' Please enter a valid email address.'); return; }
+  if (!phone)          { showAlert('sErr',' Please enter your phone number.'); return; }
+  if (!pass || pass.length < 6) { showAlert('sErr',' Password must be at least 6 characters long.'); return; }
+  if (pass !== pass2)  { showAlert('sErr',' Passwords do not match. Please re-enter.'); return; }
+  if (!tc)             { showAlert('sErr',' Please agree to the Terms and Conditions to continue.'); return; }
 
   setBtn('sBtn','sSpin','sBtnTxt', true, 'CREATE MY ACCOUNT');
 
@@ -292,7 +291,7 @@ window.doSignup = function() {
     // Check if email already registered
     if (users[email]) {
       setBtn('sBtn','sSpin','sBtnTxt', false, 'CREATE MY ACCOUNT');
-      showAlert('sErr','⚠️ This email is already registered. Please log in instead.');
+      showAlert('sErr','This email is already registered. Please log in instead.');
       return;
     }
 
@@ -312,25 +311,25 @@ window.doSignup = function() {
     }));
 
     setBtn('sBtn','sSpin','sBtnTxt', false, 'CREATE MY ACCOUNT');
-    showAlert('sOk', `✅ Account created successfully! Welcome, ${first}. Redirecting you to the home page…`, 'ok');
+    showAlert('sOk', ` Account created successfully! Welcome, ${first}. Redirecting you to the home page…`, 'ok');
     document.getElementById('sBtn').disabled = true;
 
     setTimeout(() => window.location.href = 'index.html', 2000);
   }, 900);
 };
 
-// ── RESET PASSWORD ────────────────────────────────────────────
+//  RESET PASSWORD 
 window.sendReset = function() {
   hideAlert('rErr'); hideAlert('rOk');
   const email = document.getElementById('rEmail').value.trim().toLowerCase();
-  if (!email) { showAlert('rErr','⚠️ Please enter your email address.'); return; }
+  if (!email) { showAlert('rErr',' Please enter your email address.'); return; }
   const users = JSON.parse(localStorage.getItem('gp_users') || '{}');
   if (!users[email]) {
-    showAlert('rErr','⚠️ No account found with this email address.');
+    showAlert('rErr',' No account found with this email address.');
     return;
   }
   // In a real system this sends an email. Here we show a message.
-  showAlert('rOk','✅ Password reset instructions have been sent to ' + email + '. (Demo: your password is still the same — contact support to reset it.)','ok');
+  showAlert('rOk',' Password reset instructions have been sent to ' + email + '. (Demo: your password is still the same — contact support to reset it.)','ok');
 };
 </script>
 </body>

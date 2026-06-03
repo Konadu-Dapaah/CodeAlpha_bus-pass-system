@@ -9,16 +9,12 @@
 
   <style>
 
-    /* ══════════════════════════════════════════
-       PAGE BODY
-       ══════════════════════════════════════════ */
+
     body {
       background: #f5f5f5;
     }
 
-    /* ══════════════════════════════════════════
-       4-STEP PROGRESS BAR  (matches screenshot)
-       ══════════════════════════════════════════ */
+
     .progress-bar {
       background: #ffffff;
       border-bottom: 2px solid #eeeeee;
@@ -98,18 +94,13 @@
       .prog-step { padding: 14px 12px; justify-content: center; }
     }
 
-    /* ══════════════════════════════════════════
-       MAIN CONTENT WRAPPER
-       ══════════════════════════════════════════ */
     .main-wrap {
       max-width: 1100px;
       margin: 0 auto;
       padding: 36px 24px 80px;
     }
 
-    /* ══════════════════════════════════════════
-       STEP 1 — SEARCH CARD  (matches screenshot)
-       ══════════════════════════════════════════ */
+
     .search-card {
       background: #ffffff;
       border-radius: 8px;
@@ -245,9 +236,7 @@
       height: 16px;
     }
 
-    /* ══════════════════════════════════════════
-       TIP CARDS (shown before first search)
-       ══════════════════════════════════════════ */
+
     .tips-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -284,9 +273,7 @@
       line-height: 1.65;
     }
 
-    /* ══════════════════════════════════════════
-       STEP 2 — RESULTS LIST
-       ══════════════════════════════════════════ */
+
     .results-section {
       display: none;
     }
@@ -494,9 +481,6 @@
       color: #888888;
     }
 
-    /* ══════════════════════════════════════════
-       STEP 3 — SEAT SELECTION
-       ══════════════════════════════════════════ */
     .seat-section {
       display: none;
     }
@@ -732,9 +716,7 @@
       color: #555555;
     }
 
-    /* ══════════════════════════════════════════
-       STEP 3b — PASSENGER DETAILS FORM
-       ══════════════════════════════════════════ */
+
     .form-grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -746,9 +728,7 @@
       .form-grid-2 { grid-template-columns: 1fr; }
     }
 
-    /* ══════════════════════════════════════════
-       STEP 4 — PAYMENT
-       ══════════════════════════════════════════ */
+
     .pay-list {
       display: flex;
       flex-direction: column;
@@ -853,9 +833,7 @@
     .btn-confirm:hover    { background: #004D2C; }
     .btn-confirm:disabled { background: #bbbbbb; cursor: not-allowed; }
 
-    /* ══════════════════════════════════════════
-       RECEIPT
-       ══════════════════════════════════════════ */
+
     .receipt-section {
       display: none;
     }
@@ -1054,9 +1032,7 @@
       line-height: 1.7;
     }
 
-    /* ══════════════════════════════════════════
-       SPINNER / EMPTY
-       ══════════════════════════════════════════ */
+
     .spinner {
       text-align: center;
       padding: 60px;
@@ -1089,9 +1065,7 @@
     .no-res h4  { font-size: 18px; color: #333333; margin-bottom: 8px; }
     .no-res p   { font-size: 14px; color: #888888; }
 
-    /* ══════════════════════════════════════════
-       FOOTER
-       ══════════════════════════════════════════ */
+
     .footer {
       background: #111111;
       color: rgba(255, 255, 255, 0.70);
@@ -1189,9 +1163,7 @@
       z-index: 899;
     }
 
-    /* ══════════════════════════════════════════
-       PRINT — only receipt
-       ══════════════════════════════════════════ */
+
     @media print {
 
       .navbar,
@@ -1221,9 +1193,7 @@
 </head>
 <body>
 
-  <!-- ═══════════════════════════════════════════
-       NAVBAR
-       ═══════════════════════════════════════════ -->
+  <!--NAVBAR -->
   <nav class="navbar">
     <div class="nav-inner">
       <a href="index.html" class="nav-logo">
@@ -1246,9 +1216,7 @@
   </nav>
   <div class="stripe"></div>
 
-  <!-- ═══════════════════════════════════════════
-       4-STEP PROGRESS BAR
-       ═══════════════════════════════════════════ -->
+  <!--4-STEP PROGRESS BAR-->
  <div class="prog-step active" id="ps1">
         <div class="prog-num"><span class="step-num">1</span></div>
         <span>Search Routes</span>
@@ -1465,7 +1433,7 @@
 
             <label class="pay-opt on" id="po-momo" onclick="setPay('momo')">
               <input type="radio" name="pay" value="momo" checked>
-              <div class="pe">📱</div>
+              <div class="pe"></div>
               <div class="pi">
                 <strong>Mobile Money (MoMo)</strong>
                 <span>MTN MoMo · Vodafone Cash · AirtelTigo — pay now</span>
@@ -1516,9 +1484,7 @@
     <!-- /seatSection -->
 
 
-    <!-- ════════════════════════════════════
-         RECEIPT
-         ════════════════════════════════════ -->
+    <!--RECEIPT -->
     <div class="receipt-section" id="receiptSection">
 
       <!-- Action buttons -->
@@ -1636,14 +1602,10 @@
   </div>
 
 
-  <!-- ═══════════════════════════════════════════════════
-       JAVASCRIPT
-       ═══════════════════════════════════════════════════ -->
+  <!--JAVASCRIPT-->
   <script>
 
-    /* ─────────────────────────────────────────────────
-       BUS DATA  — every city pair in both directions
-    ───────────────────────────────────────────────── */
+    /*BUS DATA  — every city pair in both directions */
     var BUSES = [
       // Accra departures
       {id:'ac-km-1',from:'Accra',       to:'Kumasi',     dep:'06:00 AM',arr:'11:00 AM',co:'VIP Jeoun',  price:80, avail:18,total:36},
@@ -1721,7 +1683,7 @@
     var payMethod  = 'momo';
 
 
-    /* ── Navbar auth ─────────────────────────────── */
+    /* Navbar auth  */
     (function () {
       var s = JSON.parse(localStorage.getItem('gp_session') || 'null');
       var l = document.getElementById('navLogin');
@@ -1740,7 +1702,7 @@
     })();
 
 
-    /* ── Set progress bar ────────────────────────── */
+    /*  Set progress bar */
     function setProgress(active) {
       for (var i = 1; i <= 4; i++) {
         var el = document.getElementById('ps' + i);
@@ -1751,7 +1713,7 @@
     }
 
 
-    /* ── On page load ────────────────────────────── */
+   
     document.addEventListener('DOMContentLoaded', function () {
       var d     = document.getElementById('travelDate');
       var today = new Date().toISOString().split('T')[0];
@@ -1779,7 +1741,7 @@
     }
 
 
-    /* ── Swap cities ─────────────────────────────── */
+    /* Swap cities  */
     window.doSwap = function () {
       var f = document.getElementById('fromCity');
       var t = document.getElementById('toCity');
@@ -1787,7 +1749,7 @@
     };
 
 
-    /* ── SEARCH ──────────────────────────────────── */
+    /*  SEARCH */
     window.runSearch = function () {
       var from = document.getElementById('fromCity').value;
       var to   = document.getElementById('toCity').value;
@@ -1829,7 +1791,7 @@
     };
 
 
-    /* ── Render bus cards ────────────────────────── */
+    /*  Render bus cards */
     function renderBuses(buses) {
       var list = document.getElementById('busListEl');
       var disc = document.getElementById('useDiscount').checked;
@@ -1874,7 +1836,7 @@
     }
 
 
-    /* ── Sort ────────────────────────────────────── */
+    /* Sort  */
     window.doSort = function (by) {
       var s = shown.slice();
       if (by === 'price') s.sort(function (a, b) { return a.price - b.price; });
@@ -1884,7 +1846,7 @@
     };
 
 
-    /* ── Select bus → go to seat page ───────────── */
+    /* Select bus → go to seat page*/
     window.selectBus = function (busId) {
       var sess = JSON.parse(localStorage.getItem('gp_session') || 'null');
       if (!sess) {
@@ -1934,7 +1896,7 @@
     };
 
 
-    /* ── Build seat map grid ─────────────────────── */
+    /* Build seat map grid  */
     function buildSeats(bus) {
       var grid  = document.getElementById('seatMapEl');
       grid.innerHTML = '';
@@ -2015,7 +1977,7 @@
     }
 
 
-    /* ── Back to search ──────────────────────────── */
+    /*  Back to search  */
     window.goBack = function () {
       document.getElementById('seatSection').style.display    = 'none';
       document.getElementById('receiptSection').style.display = 'none';
@@ -2027,7 +1989,7 @@
     };
 
 
-    /* ── Payment selection ───────────────────────── */
+    /*  Payment selection */
     window.setPay = function (m) {
       payMethod = m;
       ['momo','card','arrival'].forEach(function (k) {
@@ -2042,7 +2004,7 @@
     };
 
 
-    /* ── Confirm booking ─────────────────────────── */
+     
     window.confirmBooking = function () {
       var name  = document.getElementById('pName').value.trim();
       var phone = document.getElementById('pPhone').value.trim();
@@ -2120,7 +2082,7 @@
     };
 
 
-    /* ── Print ───────────────────────────────────── */
+ 
     window.doPrint = function () {
       document.getElementById('recActionBtns').style.display = 'none';
       window.print();
@@ -2128,7 +2090,7 @@
     };
 
 
-    /* ── Download .txt ───────────────────────────── */
+   
     window.doDownload = function () {
       var tid = document.getElementById('rc-tid').textContent;
       var txt = [
@@ -2173,7 +2135,7 @@
     };
 
 
-    /* ── Duration helper ─────────────────────────── */
+  
     function getDur(dep, arr) {
       try {
         var m = function (s) {
