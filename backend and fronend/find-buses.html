@@ -72,15 +72,25 @@
     }
 
     .prog-step.active .prog-num {
-      background: #FCD116;
-      border-color: #FCD116;
-      color: #111111;
+      background: #FCD116 !important;
+      border-color: #FCD116 !important;
+      color: #111111 !important;
+      font-weight: 900;
     }
 
     .prog-step.done .prog-num {
-      background: #006B3F;
-      border-color: #006B3F;
-      color: #ffffff;
+      background: #006B3F !important;
+      border-color: #006B3F !important;
+      color: #ffffff !important;
+    }
+
+    .prog-step.done .prog-num::before {
+      content: '✓';
+      font-size: 14px;
+    }
+
+    .prog-step.done .prog-num .step-num {
+      display: none;
     }
 
     @media (max-width: 600px) {
@@ -1230,7 +1240,7 @@
       </ul>
       <div class="nav-auth">
         <a href="login.html" class="nav-login" id="navLogin">LOG IN</a>
-        <button class="nav-signup" id="navSignup" onclick="window.location.href='login.html'">SIGN UP</button>
+        <button class="nav-signup" id="navSignup">SIGN UP</button>
       </div>
     </div>
   </nav>
@@ -1239,26 +1249,23 @@
   <!-- ═══════════════════════════════════════════
        4-STEP PROGRESS BAR
        ═══════════════════════════════════════════ -->
-  <div class="progress-bar">
-    <div class="progress-inner">
-
-      <div class="prog-step active" id="ps1">
-        <div class="prog-num">1</div>
+ <div class="prog-step active" id="ps1">
+        <div class="prog-num"><span class="step-num">1</span></div>
         <span>Search Routes</span>
       </div>
 
       <div class="prog-step" id="ps2">
-        <div class="prog-num">2</div>
+        <div class="prog-num"><span class="step-num">2</span></div>
         <span>Select Bus</span>
       </div>
 
       <div class="prog-step" id="ps3">
-        <div class="prog-num">3</div>
+        <div class="prog-num"><span class="step-num">3</span></div>
         <span>Passenger Details</span>
       </div>
 
       <div class="prog-step" id="ps4">
-        <div class="prog-num">4</div>
+        <div class="prog-num"><span class="step-num">4</span></div>
         <span>Pay &amp; Confirm</span>
       </div>
 
@@ -1717,16 +1724,19 @@
     /* ── Navbar auth ─────────────────────────────── */
     (function () {
       var s = JSON.parse(localStorage.getItem('gp_session') || 'null');
-      if (!s) return;
       var l = document.getElementById('navLogin');
       var b = document.getElementById('navSignup');
-      l.textContent = 'Hi, ' + s.displayName.split(' ')[0];
-      l.href = 'dashboard.html';
-      b.textContent = 'LOG OUT';
-      b.onclick = function () {
-        localStorage.removeItem('gp_session');
-        window.location.href = 'index.html';
-      };
+      if (s) {
+        l.textContent = 'Hi, ' + s.displayName.split(' ')[0];
+        l.href = 'dashboard.html';
+        b.textContent = 'LOG OUT';
+        b.onclick = function () {
+          localStorage.removeItem('gp_session');
+          window.location.href = 'index.html';
+        };
+      } else {
+        b.onclick = function () { window.location.href = 'login.html'; };
+      }
     })();
 
 
